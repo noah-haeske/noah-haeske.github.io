@@ -119,8 +119,9 @@
         </div>
         <div class="prose">
           <h3>My responsibilities</h3>
-          <p>I owned the project end to end. I designed the cassette geometry in Fusion 360 and iterated the printed body through several revisions of the annular heating chamber, sizing the wall thickness and chamber volume against the reaction volume it had to heat. I built the characterization rig, sealing a thermocouple into the sample well so that runs reported reaction-volume temperature rather than the much friendlier chamber-wall temperature. I then designed and executed the parameter sweep across 49 combinations of phase-change material and magnesium chloride mass, logging every run and writing the Python and Matplotlib pipeline that reduced the raw traces to minutes-in-window.</p>
-          <p>Separately I developed the passive timing valve: casting PVA membranes across a range of concentrations, cast volumes, and plasticizer additions, then screening them with a tracer dye on real lateral flow sample pads so that each run reported both when the membrane opened and how cleanly it failed. At the end of the placement I ran a limited end-to-end trial through the assembled cassette and confirmed product by gel electrophoresis.</p>
+          <p>During my summer at the G&uuml;der Research Group, I set out to build a device that detects MRSA with lab-grade accuracy in the field at low cost. I worked independently, with guidance from several PhD students and postdocs across chemistry, biology, and mechanical engineering. My device combined an isothermal DNA amplification reaction with a lateral flow readout in a self-contained, self-powered cassette.</p>
+          <p>The reaction was heated by the dissolution energy of magnesium chloride and buffered by a polyethylene glycol phase change material. I designed a heating testbed and ran a 49-step gradient descent optimization on the PEG-to-MgCl<sub>2</sub> ratio, achieving an 11-minute hold within the reaction temperature window. I also designed a novel microfluidic valve system using thin polyvinyl alcohol sheets that swell and rupture when exposed to a sample.</p>
+          <p>Integrating all these elements into one 3D-printed cassette, I successfully detected low levels of MRSA in samples. I am now working remotely to complete a manuscript for this work.</p>
         </div>
       </div>
     </div>
@@ -166,6 +167,7 @@
         <div class="prose">
           <p>Product must not reach the strip early, because flow before amplification completes destroys the sensitivity gain the heater exists to produce. With no power available, timing had to become a material property, so I used a PVA membrane sized to swell and rupture at the end of the window.</p>
           <p>Casting condition sets both the rupture time and how cleanly the membrane fails, so I screened PVA concentration (w/v), cast volume, and plasticizer additions by running a tracer dye on real lateral flow sample pads. Each run therefore reported two things: when the membrane opened, and how.</p>
+          <p>I characterized the swelling mechanics through 100+ trials, creating a model that relates the sheet's areal mass to sample breakthrough time.</p>
         </div>
 
         <figure class="fig">

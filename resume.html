@@ -50,13 +50,14 @@
         <div class="tl-item">
           <div class="tl-when">Aug 2025 &ndash; present<span>Gainesville, FL</span></div>
           <div class="tl-body">
-            <h3>Test Vehicle Lead</h3>
+            <h3>Vehicle Engineer</h3>
             <p class="tl-org">Florida Rocket Lab</p>
             <ul>
-              <li>Lead design of a 9&nbsp;ft, 68&nbsp;lb supersonic test vehicle on an N4000 solid motor targeting Mach&nbsp;1.5 and 20,465&nbsp;ft, flight-qualifying the team&rsquo;s active canard control, avionics, and recovery through transonic and supersonic regimes.</li>
-              <li>Designed the thrust structure (forward bulkhead, stepped aluminum retaining ring, aft centering ring for nozzle thermal isolation) carrying 5,500&nbsp;N into a fiberglass airframe at 1.5 FoS, cutting mass 34% with Ansys FEA.</li>
-              <li>Replaced epoxied joints near the motor case with a 10-screw, two-row radial pattern to tolerate case heating, sized with bolt shear, fiberglass tear-out, and case-to-joint heat transfer calculations.</li>
-              <li>Wrote a MATLAB script computing aerodynamic forces and bending moments per section at max dynamic pressure.</li>
+              <li>Responsible engineer for a supersonic test vehicle designed to validate active aerodynamic control, predicted to reach Mach&nbsp;1.57 and 21,700&nbsp;ft while flight testing the avionics, active control, and recovery subsystems for a future liquid rocket.</li>
+              <li>Designed a modular thrust structure with an aluminum bulkhead and stepped aluminum retaining rings, letting the vehicle accept solid motors of different sizes.</li>
+              <li>Verified the thrust structure to a 1,236&nbsp;lbf peak thrust and a 736&nbsp;lbf recovery opening load with Roark&rsquo;s plate and bearing hand calculations, and mass-optimized it with Ansys FEA.</li>
+              <li>Wrote a MATLAB script that calculates the aerodynamic bending moment at max&nbsp;q for each section and used it to size screwed fiberglass joints, replacing epoxy near the hot motor case.</li>
+              <li>Built a transient lumped-capacitance model of motor case heat soak and designed a grooved basswood centering ring that cuts peak bond temperature at the carbon fiber airframe by 11&nbsp;&deg;C, matching an Ansys transient thermal study within 1.1&nbsp;&deg;C.</li>
             </ul>
             <p style="margin-top:.9rem;"><a href="projects-subscale.html">Full project write-up &rarr;</a></p>
           </div>
@@ -65,11 +66,13 @@
         <div class="tl-item">
           <div class="tl-when">Aug 2025 &ndash; present<span>Gainesville, FL</span></div>
           <div class="tl-body">
-            <h3>Testing Engineer</h3>
+            <h3>Flight Vehicles Testing Director</h3>
             <p class="tl-org">Florida Rocket Lab</p>
             <ul>
-              <li>Built a vertical integration and cold flow test stand with 12 instrumented channels (6 PTs, 4 TCs, 1 load cell, 1 accelerometer for vibration testing) streaming DAQ data at 100&nbsp;Hz to a live Grafana dashboard for test operations.</li>
-              <li>Wrote a Python pipeline that syncs 12-channel cold flow data into post-test reports across several tests.</li>
+              <li>Lead an 8-person team responsible for all testing and operations relating to flight vehicles.</li>
+              <li>Responsible engineer for a cold flow and vertical integration stand instrumented with 12 channels: six pressure transducers, four thermocouples, a load cell, and an accelerometer for vibration testing.</li>
+              <li>Stream data at 100&nbsp;Hz to a live Grafana dashboard, and wrote a Python pipeline that syncs all 12 channels with camera footage and builds a post-test report.</li>
+              <li>Lead proof and destructive testing on an Instron, currently testing composite layup coupons for a future airframe.</li>
             </ul>
             <p style="margin-top:.9rem;"><a href="projects-coldflow.html">Full project write-up &rarr;</a></p>
           </div>
@@ -82,9 +85,10 @@
             <p class="tl-org">Interdisciplinary Microsystems Group (Fan Lab), University of Florida</p>
             <ul>
               <li>Built a COMSOL model relating lateral filter array geometry and flow rate to circulating tumor cell (CTC) capture efficiency.</li>
-              <li>Fabricated and tested 200+ devices by soft lithography; validated the model on UF Health Shands clinical blood samples with DAPI/panCK/CD45 immunofluorescence and ImageJ analysis.</li>
+              <li>Fabricated and tested 200+ devices by soft lithography; validated the model on UF Health Shands clinical blood samples with DAPI/panCK/CD45 immunofluorescence and a custom ImageJ cell-counting script.</li>
               <li>Designed a sample preparation platform using microfluidic ball valves to sequence chemical lysis, paper-based RNA enrichment, and amplification for HIV, dengue, and Zika in a rotation-indexed 3D-printed device.</li>
               <li>Investigated storage of LAMP reagents premixed with dyes, measuring LOD and real-time amplification inhibition.</li>
+              <li>Researching a new project to autonomously monitor algae blooms in waterways with microfluidic valves and field devices.</li>
             </ul>
             <p style="margin-top:.9rem;"><a href="research-ctc.html">CTC write-up &rarr;</a> &nbsp; <a href="research-vlead.html">Sample prep platform write-up &rarr;</a></p>
           </div>
@@ -96,9 +100,10 @@
             <h3>Research Intern</h3>
             <p class="tl-org">G&uuml;der Research Group, Imperial College London</p>
             <ul>
-              <li>Engineered a fully passive, single-use RPA-LFA cassette integrating isothermal DNA amplification and lateral flow readout with no electrical input, targeting the MRSA <i>mecA</i> gene.</li>
-              <li>Designed an MgCl<sub>2</sub> exothermic heater buffered by a polyethylene glycol phase-change ring, using a 49-step gradient descent optimization to find the PEG to MgCl<sub>2</sub> ratio that holds 100&nbsp;&micro;L at 37&ndash;42&nbsp;&deg;C for 11&nbsp;min.</li>
-              <li>Developed passive timing valves from variable-density polymer films that swell and rupture, used to time the release of amplified product onto the lateral flow assay.</li>
+              <li>Built a self-contained, self-powered cassette to detect MRSA in the field at low cost, combining isothermal DNA amplification with a lateral flow readout; worked independently with guidance from PhD students and postdocs.</li>
+              <li>Heated the reaction with the dissolution energy of MgCl<sub>2</sub>, buffered by a polyethylene glycol phase change material, and ran a 49-step gradient descent optimization on the PEG-to-MgCl<sub>2</sub> ratio to reach an 11-minute hold within the reaction temperature window.</li>
+              <li>Designed a novel microfluidic valve from thin polyvinyl alcohol sheets that swell and rupture, and modeled breakthrough time against areal mass from 100+ trials.</li>
+              <li>Detected low levels of MRSA in samples with the integrated 3D-printed cassette; now completing a manuscript remotely.</li>
             </ul>
             <p style="margin-top:.9rem;"><a href="research-cassette.html">Full project write-up &rarr;</a></p>
           </div>
@@ -120,7 +125,7 @@
           <div class="tl-when">2026<span>Accepted</span></div>
           <div class="tl-body">
             <h3>Balancing Flow Distribution between Primary and Lateral Channels for Microfluidic Rare Cell Isolation</h3>
-            <p class="tl-org">Zhang, Y., <b>Haeske, N.</b>, et al. &middot; <i>Biosensors</i></p>
+            <p class="tl-org">Zhang, Y., <b>Haeske, N.</b>, et al. &middot; <i>Lab on a Chip</i></p>
           </div>
         </div>
         <div class="tl-item">
@@ -176,9 +181,12 @@
         <div class="tl-item">
           <div class="tl-when">Aug 2025 &ndash; present<span>FLEG</span></div>
           <div class="tl-body">
-            <h3>Legacy Director</h3>
+            <h3>Internal Ambassador, Legacy Committee</h3>
             <p class="tl-org">Freshman Leadership Engineering Group</p>
             <ul>
+              <li>Planned social and networking events as an internal ambassador, managing a $2,000 budget each semester.</li>
+              <li>Hosted a research info session with 50+ students in attendance.</li>
+              <li>Match upperclassman engineering mentors with incoming freshmen on the legacy committee.</li>
               <li>Raised event attendance for 70+ members from 50% to over 90%.</li>
             </ul>
           </div>
@@ -189,17 +197,19 @@
             <h3>Wilderness Trip Leader</h3>
             <p class="tl-org">UF Outdoor Adventure Recreation</p>
             <ul>
-              <li>Lead weekend backpacking and camping trips for UF students.</li>
+              <li>Plan and lead backpacking and camping trips for UF students.</li>
+              <li>Led 6 trips independently on the Appalachian Trail, totaling 60+ students.</li>
             </ul>
           </div>
         </div>
         <div class="tl-item">
           <div class="tl-when">Present<span>GEMRU</span></div>
           <div class="tl-body">
-            <h3>Emergency Medical Technician</h3>
-            <p class="tl-org">Certified through UF EMR</p>
+            <h3>Emergency Medical Responder</h3>
+            <p class="tl-org">Gainesville Emergency Medical Response Unit</p>
             <ul>
-              <li>Working under GEMRU as a first responder.</li>
+              <li>Certified through an emergency medicine course with the UF medical school.</li>
+              <li>Working as an on-call EMR for the Gainesville Emergency Medical Response Unit (GEMRU).</li>
             </ul>
           </div>
         </div>
@@ -209,7 +219,7 @@
             <h3>Technical Diver</h3>
             <p class="tl-org">Sun Divers</p>
             <ul>
-              <li>Supported invasive species research; certified to 270&nbsp;ft.</li>
+              <li>Volunteered as a safety and rescue diver for invasive species research; certified to 270&nbsp;ft.</li>
             </ul>
           </div>
         </div>

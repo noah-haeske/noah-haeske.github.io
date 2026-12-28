@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cold Flow Test Platform &middot; Noah Haeske</title>
-<meta name="description" content="A vertical integration and cold flow test platform for Florida Rocket Lab: twelve instrumented channels, a Python pipeline that turns raw DAQ output into readable dashboards, and an Ansys bracket study that cut mass by 40 percent.">
+<meta name="description" content="A vertical integration and cold flow test platform for Florida Rocket Lab: twelve instrumented channels streaming at 100 Hz to a live Grafana dashboard, a Python pipeline that syncs them with camera footage into a post-test report, and an Ansys bracket study that cut mass by 40 percent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -50,9 +50,9 @@
         <p class="specsheet__label">Role</p>
         <dl class="spec specsheet__items">
           <div><dt>Organization</dt><dd>Florida Rocket Lab, University of Florida</dd></div>
-          <div><dt>Role</dt><dd>Testing Engineer</dd></div>
+          <div><dt>Role</dt><dd>Flight Vehicles Testing Director</dd></div>
           <div><dt>Duration</dt><dd>August 2025 &ndash; present</dd></div>
-          <div><dt>Tools</dt><dd>Ansys Mechanical, Python, DAQ instrumentation</dd></div>
+          <div><dt>Tools</dt><dd>Python, Grafana, DAQ instrumentation, Instron, Ansys Mechanical</dd></div>
         </dl>
       </section>
     </div>
@@ -67,8 +67,9 @@
 
       <div class="split reveal">
         <div class="prose">
-          <p>I designed a vertical integration and cold flow test platform that captures pressure, thermal, and vibration data from twelve individual sensors, and wrote the Python pipeline that synchronizes and processes those multi-channel streams into dashboards the team can actually read. Raw multi-channel DAQ output is close to useless in a debrief; the value is in getting every channel onto a common clock and putting the anomaly in front of the person who needs to see it.</p>
-          <p>I now lead the test vehicle effort, running a team of four engineers to instrument and fly the <a href="projects-subscale.html">subscale test vehicle</a>.</p>
+          <p>As the director of flight vehicles testing for Florida Rocket Lab, I lead an 8-person team responsible for all testing and operations relating to flight vehicles. I am the responsible engineer for the cold flow and vertical integration stand, which I instrumented with 12 channels: six pressure transducers, four thermocouples, a load cell, and an accelerometer for vibration testing.</p>
+          <p>The stand streams data at 100&nbsp;Hz to a live Grafana dashboard, so the whole team can watch the test as it happens. Once a test ends, a Python pipeline I wrote syncs all 12 channels with camera footage and builds a post-test report, which lets us compare runs side by side.</p>
+          <p>I also lead proof and destructive testing on an Instron, where I am currently testing composite layup coupons for a future airframe. On the design side, I am the responsible engineer for the team's <a href="projects-subscale.html">supersonic test vehicle</a>.</p>
         </div>
 
         <figure class="fig">
