@@ -1,0 +1,42 @@
+/* Project pages: big numbers and image grids. Loaded after style.css. */
+.page-head--tight { padding-bottom: 1.2rem; }
+
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  border: 1px solid var(--rule); border-radius: var(--r); background: var(--panel);
+  margin: 1rem 0 0; overflow: hidden;
+}
+.stats > div { padding: .9rem 1rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; }
+.stats dt {
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); margin-top: .3rem;
+}
+.stats dd { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.55rem); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+.stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+
+.shots { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1rem 0 0; }
+.shots--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shots .fig { margin: 0; }
+.shots .fig img, .shots .fig video { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.shots--wide .fig img, .shots--wide .fig video { aspect-ratio: 16 / 9; }
+.shots .fig .fill { object-fit: cover; }
+.fig--full > img { width: 100%; }
+.fig--center > img { margin-inline: auto; }
+@media (max-width: 820px) {
+  .shots--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shots--3 .fig:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .shots { grid-template-columns: 1fr; }
+  .shots--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+}
+
+.blurb { max-width: 66ch; color: var(--ink-2); margin: 0 0 1rem; }
+.section__head + .blurb { margin-top: -.6rem; }
+
+.more { margin-top: 1rem; border: 1px solid var(--rule); border-radius: var(--r); background: var(--panel); }
+.more summary {
+  cursor: pointer; padding: .7rem 1rem; color: var(--accent);
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase;
+}
+.more > div { overflow-x: auto; padding: 0 1rem 1rem; }

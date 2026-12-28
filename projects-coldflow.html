@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/project.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,78 +28,57 @@
 
 <main id="main">
 
-  <section class="page-head">
+  <section class="page-head page-head--tight">
     <div class="wrap">
       <p class="label"><a href="projects.html" style="color:inherit;text-decoration:none;">&larr; Projects</a> &nbsp;/&nbsp; Florida Rocket Lab</p>
       <h1>Cold Flow Test Platform</h1>
-      <p class="lede">Cold flow testing is how you find out whether a propulsion system's plumbing behaves before there is anything combustible in it. That only works if you can see what happened, which makes the instrumentation as much of a design problem as the structure holding it.</p>
+      <p class="lede">I run flight vehicle testing for Florida Rocket Lab with an 8-person team. I built this stand to stack our liquid rocket vertically and flow test it.</p>
     </div>
   </section>
 
-  <!-- ============ LEAD IMAGE ============ -->
-  <div class="wrap">
-    <figure class="fig reveal" style="margin-top:0;">
-      <img src="assets/img/frl_teststand.jpg" alt="The vertical integration and cold flow test platform set up outdoors at night: vehicle stage on a rail, instrumented control panel with pressure gauges, compressor, and control cabinet">
-      <figcaption><b>Fig. 1</b> &nbsp;The cold flow setup for a night test. The vehicle stands vertically on the rail at the left, propellant loading infrastructure next to it, and the data acquisition cabinet on the far right.</figcaption>
-    </figure>
-  </div>
-
-  <!-- ============ PROJECT SPEC SHEET ============ -->
-  <div class="wrap">
-    <div class="specsheet reveal">
-      <section class="specsheet__row">
-        <p class="specsheet__label">Role</p>
-        <dl class="spec specsheet__items">
-          <div><dt>Organization</dt><dd>Florida Rocket Lab, University of Florida</dd></div>
-          <div><dt>Role</dt><dd>Flight Vehicles Testing Director</dd></div>
-          <div><dt>Duration</dt><dd>August 2025 &ndash; present</dd></div>
-          <div><dt>Tools</dt><dd>Python, Grafana, DAQ instrumentation, Instron, Ansys Mechanical</dd></div>
-        </dl>
-      </section>
-    </div>
-  </div>
-
-  <!-- ============ WORK ============ -->
-  <section class="section" style="margin-top: clamp(2.5rem, 5vw, 3.5rem);">
-    <div class="wrap">
-      <div class="section__head">
-        <h2>Instrumentation as the design problem</h2>
-      </div>
-
-      <div class="split reveal">
-        <div class="prose">
-          <p>As the director of flight vehicles testing for Florida Rocket Lab, I lead an 8-person team responsible for all testing and operations relating to flight vehicles. I am the responsible engineer for the cold flow and vertical integration stand, which I instrumented with 12 channels: six pressure transducers, four thermocouples, a load cell, and an accelerometer for vibration testing.</p>
-          <p>The stand streams data at 100&nbsp;Hz to a live Grafana dashboard, so the whole team can watch the test as it happens. Once a test ends, a Python pipeline I wrote syncs all 12 channels with camera footage and builds a post-test report, which lets us compare runs side by side.</p>
-          <p>I also lead proof and destructive testing on an Instron, where I am currently testing composite layup coupons for a future airframe. On the design side, I am the responsible engineer for the team's <a href="projects-subscale.html">supersonic test vehicle</a>.</p>
-        </div>
-
-        <figure class="fig">
-          <video controls autoplay muted loop playsinline preload="metadata" poster="assets/img/frl_coldflow_poster.jpg">
-            <source src="assets/video/frl_coldflow.mp4" type="video/mp4">
-            Your browser does not support embedded video. <a href="assets/video/frl_coldflow.mp4">Download the clip</a>.
-          </video>
-          <figcaption><b>Fig. 2</b> &nbsp;Cold flow, filmed at the base of the stage. The vapor cloud is the working fluid venting through the feed system.</figcaption>
-        </figure>
-      </div>
-
-      <figure class="fig reveal">
-        <video controls autoplay muted loop playsinline preload="metadata" poster="assets/img/frl_launch_poster.jpg">
-          <source src="assets/video/frl_launch.mp4" type="video/mp4">
-          Your browser does not support embedded video. <a href="assets/video/frl_launch.mp4">Download the clip</a>.
+  <div class="wrap" style="padding-bottom:clamp(1.8rem,3.5vw,2.8rem);">
+    <div class="shots shots--wide reveal">
+      <figure class="fig">
+        <video class="fill" controls autoplay muted loop playsinline preload="metadata" poster="assets/img/frl_coldflow_poster2.jpg">
+          <source src="assets/video/frl_coldflow.mp4" type="video/mp4">
+          <a href="assets/video/frl_coldflow.mp4">Download the clip</a>
         </video>
-        <figcaption><b>Fig. 3</b> &nbsp;Launch.</figcaption>
+        <figcaption>Cold flow at the base of the rocket</figcaption>
       </figure>
+      <figure class="fig">
+        <video class="fill" controls autoplay muted loop playsinline preload="metadata" poster="assets/img/frl_launch_poster2.jpg">
+          <source src="assets/video/frl_launch.mp4" type="video/mp4">
+          <a href="assets/video/frl_launch.mp4">Download the clip</a>
+        </video>
+        <figcaption>Launch</figcaption>
+      </figure>
+    </div>
+    <dl class="stats reveal">
+      <div><dt>Channels</dt><dd>12</dd></div>
+      <div><dt>Sample rate</dt><dd>100 Hz</dd></div>
+      <div><dt>Pressure</dt><dd>6 PTs</dd></div>
+      <div><dt>Temperature</dt><dd>4 TCs</dd></div>
+      <div><dt>Load + vibration</dt><dd>1 + 1</dd></div>
+    </dl>
+  </div>
 
-      <!--
-        Still worth adding when you have them:
-          assets/img/frl_fea.png        : an Ansys stress plot from the bracket optimization
-          assets/img/frl_dashboard.png  : a screenshot of the Python data dashboard
-        Both would show the analysis side, which the photos and video do not.
-      -->
-
-      <div class="btn-row reveal" style="margin-top:2.4rem;">
-        <a class="btn btn--ghost" href="projects.html">&larr; All projects</a>
-        <a class="btn btn--ghost" href="projects-subscale.html">Current project: supersonic active control testing vehicle &rarr;</a>
+  <section class="section">
+    <div class="wrap">
+      <div class="split split--even reveal">
+        <div>
+          <div class="section__head"><h2>The stand</h2></div>
+          <p class="blurb">I instrumented it with six pressure transducers, four thermocouples, a load cell and an accelerometer. Data streams to a live Grafana dashboard so the whole team can watch the test.</p>
+          <p class="blurb">After a test, my Python pipeline syncs all 12 channels with the camera footage and builds a report, so we can compare runs side by side.</p>
+          <p class="blurb">I also run proof and destructive tests on an Instron. Right now I&rsquo;m testing composite layup coupons for a future airframe.</p>
+          <div class="btn-row">
+            <a class="btn btn--ghost" href="projects-subscale.html">Supersonic test vehicle &rarr;</a>
+            <a class="btn btn--ghost" href="projects.html">All projects</a>
+          </div>
+        </div>
+        <figure class="fig">
+          <img src="assets/img/frl_teststand.jpg" alt="The test stand outdoors at night with the rocket stage on its rail, gauge panel and control cabinet">
+          <figcaption>Set up for a night test</figcaption>
+        </figure>
       </div>
     </div>
   </section>

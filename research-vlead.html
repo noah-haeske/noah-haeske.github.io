@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Rotational Redesign of a Valve-Based RNA Amplification Device &middot; Noah Haeske</title>
-<meta name="description" content="Rebuilding VLEAD, a paper-based lysis, RNA enrichment, and amplification device, so that it runs on a single twist instead of a hand-aligned slide. Interdisciplinary Microsystems Group, University of Florida.">
+<title>A Twist-to-Run Sample Prep Device for HIV, Dengue and Zika &middot; Noah Haeske</title>
+<meta name="description" content="A 3D-printed sample prep device for HIV, dengue and Zika that releases each reagent as you twist it. Fan Lab, University of Florida.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/project.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,116 +28,62 @@
 
 <main id="main">
 
-  <section class="page-head">
+  <section class="page-head page-head--tight">
     <div class="wrap">
-      <p class="label"><a href="research.html" style="color:inherit;text-decoration:none;">&larr; Research</a> &nbsp;/&nbsp; Project 03</p>
-      <h1>A Rotational Redesign of a Valve-Based RNA Amplification Device</h1>
-      <p class="lede">VLEAD runs lysis, paper-based RNA enrichment, and amplification inside one device. The published version works, but it works in a lab: milled polycarbonate, adhesive tape, and a slide that has to be lined up by a trained hand. This redesign turns the whole sequence into a twist.</p>
+      <p class="label"><a href="research.html" style="color:inherit;text-decoration:none;">&larr; Research</a> &nbsp;/&nbsp; Fan Lab, University of Florida</p>
+      <h1>A Twist-to-Run Sample Prep Device for HIV, Dengue and Zika</h1>
+      <p class="lede">I redesigned our lab&rsquo;s RNA test so you run it by twisting the top. Each turn releases the next reagent.</p>
     </div>
   </section>
 
-  <!-- ============ LEAD MEDIA ============ -->
-  <div class="wrap">
-    <figure class="fig reveal" style="margin-top:0;">
-      <video controls autoplay muted loop playsinline preload="metadata" poster="assets/img/vlead_rotation_poster.jpg">
-        <source src="assets/video/vlead_rotation.mp4" type="video/mp4">
-        Your browser does not support embedded video. <a href="assets/video/vlead_rotation.mp4">Download the clip</a>.
-      </video>
-      <figcaption><b>Fig. 1</b> Bench test of the current build, dye standing in for reagent. Turning the top advances from one reagent to the next, so the operator doesn't need to know the sequence, they just twist.</figcaption>
-    </figure>
-  </div>
-
-  <!-- ============ PROJECT SPEC SHEET ============ -->
-  <div class="wrap">
-    <div class="specsheet reveal">
-      <section class="specsheet__row">
-        <p class="specsheet__label">Affiliation</p>
-        <dl class="spec specsheet__items">
-          <div><dt>Principal Investigator</dt><dd>Prof. Z. Hugh Fan</dd></div>
-          <div><dt>Institution</dt><dd>University of Florida</dd></div>
-          <div><dt>Department</dt><dd>Mechanical &amp; Aerospace Engineering</dd></div>
-          <div><dt>Group</dt><dd>Interdisciplinary Microsystems Group</dd></div>
-          <div><dt>Status</dt><dd>Ongoing</dd></div>
-        </dl>
-      </section>
+  <div class="wrap" style="padding-bottom:clamp(1.8rem,3.5vw,2.8rem);">
+    <div class="shots reveal">
+      <figure class="fig">
+        <video class="fill" controls autoplay muted loop playsinline preload="metadata" poster="assets/img/vlead_rotation_poster.jpg">
+          <source src="assets/video/vlead_rotation.mp4" type="video/mp4">
+          <a href="assets/video/vlead_rotation.mp4">Download the clip</a>
+        </video>
+        <figcaption>Bench test with dye in place of reagents</figcaption>
+      </figure>
+      <figure class="fig">
+        <img class="fill" src="assets/img/vlead_wells.png" alt="CAD of the reagent disc with four wells">
+        <figcaption>Reagent disc, four wells</figcaption>
+      </figure>
     </div>
   </div>
 
-  <!-- ============ FOCUS ============ -->
-  <section class="section" style="margin-top: clamp(2.5rem, 5vw, 3.5rem);">
+  <section class="section">
     <div class="wrap">
-      <div class="split split--even reveal">
-        <div class="prose">
-          <h3>What VLEAD does</h3>
-          <p>VLEAD is a valve-enabled device that carries a sample through chemical lysis, paper-based RNA enrichment, and nucleic acid amplification without the operator pipetting between steps. The reagents are held in separate wells and the paper is moved between them, so the order of operations is built into the mechanism rather than into a protocol someone has to follow correctly.</p>
-          <p>The version published by the Fan lab establishes that the chemistry works in this format. What it does not do is survive contact with a non-specialist. It is assembled from milled polycarbonate and adhesive tape, and the paper is advanced by sliding one layer across another, which means the person running it has to both align the layers and judge when a step is complete.</p>
-          <p>Underneath the packaging it is a low-cost platform for sequential reagent release using microfluidic ball valves. The goal is to run chemical lysis, RNA enrichment, and nucleic acid amplification as an ordered sequence inside a single device, enabling multiplexed detection of HIV, dengue, and Zika without an operator pipetting between steps. It is the same instinct as my <a href="research-cassette.html">work in London</a>: replace a procedure that currently requires a trained hand with something the device does by itself.</p>
-        </div>
-        <div class="prose">
-          <h3>What I changed</h3>
-          <p>I designed a sample preparation platform for HIV, dengue, and Zika. It uses microfluidic ball valves in a rotation-indexed 3D-printed device to sequence lysis, RNA capture, enrichment, and amplification.</p>
-          <p>I rebuilt the device around rotation. The paper is clamped in a screw fitting and reagents are released sequentially due to the geometry. The milled polycarbonate and the tape are both gone, replaced by printed parts that assemble without adhesive.</p>
-          <p>The point of the redesign is real world deployment. A device that needs a trained hand is a lab instrument no matter how good its chemistry is, so most of the design effort has gone into removing the places where an operator can get it wrong rather than into the assay itself.</p>
-        </div>
+      <div class="section__head"><h2>How it works</h2></div>
+      <p class="blurb">Ball valves seal each well. Turning the device opens them in order: lysis, RNA capture, enrichment, amplification. The published version used milled polycarbonate, tape and a slide you lined up by hand. Mine is 3D printed and screws together.</p>
+      <div class="shots shots--3 reveal">
+        <figure class="fig">
+          <img class="fill" src="assets/img/vlead_cap.png" alt="CAD of the rotating cap">
+          <figcaption>Rotating cap</figcaption>
+        </figure>
+        <figure class="fig">
+          <img class="fill" src="assets/img/vlead_section.png" alt="Section CAD of the paper holder">
+          <figcaption>Paper holder, cut open</figcaption>
+        </figure>
+        <figure class="fig">
+          <img class="fill" src="assets/img/vlead_body.png" alt="CAD of the threaded housing">
+          <figcaption>Housing</figcaption>
+        </figure>
       </div>
+      <figure class="fig fig--center reveal" style="margin:1rem 0 0;">
+        <img src="assets/img/ctc_ballvalve.jpg" alt="Diagram of the published platform: ball valve wells, mixing unit, paper detection unit and portable reader">
+        <figcaption>The lab&rsquo;s published platform, which I started from</figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- ============ BUILD ============ -->
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <h2>The design change</h2>
-      </div>
-
-      <figure class="fig reveal">
-        <img src="assets/img/ctc_ballvalve.jpg" alt="Diagram of the sequential reagent release platform: buffer wells with ball valves above a mixing unit and paper detection unit, plus the portable heater and microscope stand">
-        <figcaption><b>Fig. 2</b> &nbsp;The sequential reagent release platform. <b>a</b> Four buffer wells, each sealed by a bearing ball, sit above a mixing unit and a layered paper detection unit. <b>b</b> A pin displaces the ball and opens a gap, releasing one reagent at a time in a fixed order. <b>c</b> The portable reader: heater, integrated circuit, batteries, and a microscope on a 3D-printed stand, sized to run the assay away from a lab bench.</figcaption>
-      </figure>
-
-      <div class="split reveal">
-        <div class="prose">
-          <p>The reagent wells sit in a single printed disc. Each well is a hemispherical pocket with a through-hole at its base, and an alignment pin sets the disc's orientation relative to the rest of the stack, so the sequence of reagents is fixed at assembly.</p>
-          <p>Below it, a threaded cap carries the paper. Tightening the cap clamps the paper against its seat, and turning the assembly is what dispenses the next reagent. Everything that used to be a tape joint or a hand-aligned sliding face is now either a thread or a printed feature.</p>
-        </div>
-
-        <figure class="fig">
-          <img src="assets/img/vlead_wells.png" alt="CAD render of the reagent disc, four hemispherical wells with through-holes and an alignment pin">
-          <figcaption><b>Fig. 3</b> &nbsp;Reagent disc. Four hemispherical wells, each with a through-hole at the base, and an alignment pin at the rim.</figcaption>
-        </figure>
-      </div>
-
-      <div class="fig-pair reveal">
-        <figure class="fig">
-          <img src="assets/img/vlead_section.png" alt="Sectioned CAD view of the paper holder showing the internal slot above the threaded stem">
-          <figcaption><b>Fig. 4</b> &nbsp;Section through the paper holder. The cut shows the internal slot the paper seats into and the port through the threaded stem beneath it.</figcaption>
-        </figure>
-        <figure class="fig">
-          <img src="assets/img/vlead_cap.png" alt="CAD render of the rotating cap with its threaded boss and alignment pin">
-          <figcaption><b>Fig. 5</b> &nbsp;Rotating cap. The threaded boss engages the body below, and the pin registers against the disc so rotation indexes rather than free-spins.</figcaption>
-        </figure>
-      </div>
-
-      <figure class="fig reveal">
-        <img src="assets/img/vlead_body.png" alt="CAD render of the threaded housing with an outlet port at the base">
-        <figcaption><b>Fig. 6</b> &nbsp;Housing. Internal threads take the cap, and the port at the base is the outlet the sample passes through.</figcaption>
-      </figure>
-
-    </div>
-  </section>
-
-  <!-- ============ STATUS ============ -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <h2>Where it stands</h2>
-      </div>
-      <div class="prose narrow reveal">
-        <p>The current build has been run on the bench with dye standing in for reagent, which is enough to show that the rotation indexes cleanly, that the clamp holds the paper, and that liquid goes where the geometry says it should. It is not yet enough to say anything about the assay. Running the real chemistry through the redesigned device, and doing it enough times to speak about repeatability, is the next step.</p>
-        <p>I am also in the research phase of a new project, where I plan to use my experience with microfluidic valves and field devices to autonomously monitor algae blooms in waterways.</p>
-      </div>
-
-      <div class="btn-row reveal" style="margin-top:2.4rem;">
+      <div class="section__head"><h2>Status</h2></div>
+      <p class="blurb">It works on the bench with dye. Next I run the real chemistry.</p>
+      <p class="blurb">I&rsquo;m also starting a project that uses these valves to monitor algae blooms in waterways on their own.</p>
+      <p class="blurb">PI: Prof. Z. Hugh Fan, Interdisciplinary Microsystems Group.</p>
+      <div class="btn-row">
         <a class="btn btn--ghost" href="research-ctc.html">&larr; Previous project</a>
         <a class="btn btn--ghost" href="projects.html">Engineering projects &rarr;</a>
       </div>

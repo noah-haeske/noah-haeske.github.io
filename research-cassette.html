@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Passive Thermal Control for an Infrastructure-Free Diagnostic Cassette &middot; Noah Haeske</title>
-<meta name="description" content="A single-use point-of-care cassette holding an isothermal DNA amplification reaction at 37–42 °C with no electrical power. Güder Research Group, Imperial College London.">
+<title>A Self-Heating Cassette That Detects MRSA &middot; Noah Haeske</title>
+<meta name="description" content="A single-use MRSA test that heats itself with magnesium chloride and needs no power. Built by Noah Haeske in the Guder Research Group, Imperial College London.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/project.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,188 +28,79 @@
 
 <main id="main">
 
-  <section class="page-head">
+  <section class="page-head page-head--tight">
     <div class="wrap">
-      <p class="label"><a href="research.html" style="color:inherit;text-decoration:none;">&larr; Research</a> &nbsp;/&nbsp; Project 01</p>
-      <h1>Passive Thermal and Fluid control for an Infrastructure-Free Diagnostic Cassette</h1>
-      <p class="lede">Holding a DNA amplification reaction at temperature for twenty minutes normally takes a heater, a controller, and a power source, which is exactly the equipment a point-of-care test exists to eliminate. This one runs on a salt.</p>
+      <p class="label"><a href="research.html" style="color:inherit;text-decoration:none;">&larr; Research</a> &nbsp;/&nbsp; G&uuml;der Research Group, Imperial College London</p>
+      <h1>A Self-Heating Cassette That Detects MRSA</h1>
+      <p class="lede">I spent summer 2026 building a cheap, single-use MRSA test that needs no power. Add water and it heats itself, amplifies the DNA, and releases it onto a test strip.</p>
     </div>
   </section>
 
-  <!-- ============ LEAD IMAGE ============ -->
-  <div class="wrap">
-    <figure class="fig reveal" style="margin-top:0;">
-      <img src="assets/img/photo_cassette.jpg" alt="3D-printed cassette body showing the annular heating chamber around the central sample well">
-      <figcaption><b>Fig. 1</b> &nbsp;Printed cassette body. The annular heating chamber, loaded with salt and phase-change material, surrounds the central sample well. The lateral flow assay sits below the heating chamber so that gravity pulls sample onto the pad once the membrane ruptures.</figcaption>
-    </figure>
+  <div class="wrap" style="padding-bottom:clamp(1.8rem,3.5vw,2.8rem);">
+    <div class="shots shots--wide reveal">
+      <figure class="fig">
+        <img class="fill" src="assets/img/photo_cassette.jpg" alt="Green 3D-printed cassette with salt packed around the sample well">
+        <figcaption>Printed cassette, loaded with salt</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="assets/img/cad_exploded.png" alt="Exploded CAD of the cassette">
+        <figcaption>Heater, phase change ring and sample well over the test strip</figcaption>
+      </figure>
+    </div>
+    <dl class="stats reveal">
+      <div><dt>In the 37&ndash;42 &deg;C window</dt><dd>11 min</dd></div>
+      <div><dt>Electrical power</dt><dd>None</dd></div>
+      <div><dt>Heater runs</dt><dd>49</dd></div>
+      <div><dt>Valve trials</dt><dd>100+</dd></div>
+    </dl>
   </div>
 
-  <!-- ============ PROJECT SPEC SHEET ============ -->
-  <div class="wrap">
-    <div class="specsheet reveal">
-      <section class="specsheet__row">
-        <p class="specsheet__label">Affiliation</p>
-        <dl class="spec specsheet__items">
-          <div><dt>Principal Investigator</dt><dd>Prof. Firat G&uuml;der</dd></div>
-          <div><dt>Institution</dt><dd>Imperial College London</dd></div>
-          <div><dt>Department</dt><dd>Bioengineering</dd></div>
-          <div><dt>Group</dt><dd>G&uuml;der Research Group</dd></div>
-          <div><dt>Dates</dt><dd>Jun&ndash;Aug 2026 &middot; 3 months</dd></div>
-        </dl>
-      </section>
-      <section class="specsheet__row">
-        <p class="specsheet__label">Design targets</p>
-        <dl class="spec specsheet__items">
-          <div><dt>Requirement</dt><dd>37–42 °C held for 10 min</dd></div>
-          <div><dt>Power budget</dt><dd>Zero external power</dd></div>
-          <div><dt>Operator input</dt><dd>One water activation step</dd></div>
-          <div><dt>Cost target</dt><dd>Single-use disposable</dd></div>
-        </dl>
-      </section>
-    </div>
-  </div>
-
-  <!-- ============ ARCHITECTURE ============ -->
-  <section class="section" style="margin-top: clamp(2.5rem, 5vw, 3.5rem);">
+  <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <h2>A two-stage passive system</h2>
-      </div>
-
-      <div class="split reveal">
-        <div>
-          <div class="prose">
-            <p>An annular heating chamber wraps concentrically around the central sample chamber, maximizing heated wall area in contact with the reaction volume and keeping the thermal path short and radially symmetric. The sample chamber sits directly upstream of the lateral flow strip, separated from it by a sacrificial membrane that governs when amplified product is released.</p>
-          </div>
-
-          <ol class="steps">
-            <li><b>Exothermic charge.</b> Water activation triggers an MgCl<sub>2</sub> hydration exotherm: high energy density and fast release, but an uncontrolled spike on its own.</li>
-            <li><b>PCM buffer.</b> A phase-change ring absorbs the exotherm peak as latent heat, then returns it slowly on crystallization, converting a spike into a usable plateau.</li>
-            <li><b>Sacrificial valve.</b> A PVA membrane swells and ruptures on a fixed timescale, releasing product to the strip only after amplification completes.</li>
-          </ol>
-        </div>
-
+      <div class="section__head"><h2>Heater</h2></div>
+      <p class="blurb">Magnesium chloride gives off heat when it dissolves, but it spikes. A ring of polyethylene glycol melts to absorb the spike, then gives the heat back slowly. I built a heating testbed and ran a 49-step gradient descent optimization on the ratio of the two. The best run held temperature for 11&nbsp;minutes.</p>
+      <div class="shots shots--wide reveal">
         <figure class="fig">
-          <img src="assets/img/cad_exploded.png" alt="Exploded CAD assembly showing the heating chamber, phase-change ring, and sample well stacked above the lateral flow housing">
-          <figcaption><b>Fig. 2</b> &nbsp;Exploded assembly. Heating chamber, PCM ring, and sample well stack concentrically above the lateral flow housing.</figcaption>
+          <img src="assets/img/plot_r09.png" alt="Temperature trace of the best run, peaking near 44 C and falling slowly through the 37 to 42 C band">
+          <figcaption>Best run: 1800&nbsp;mg PEG, 500&nbsp;mg MgCl<sub>2</sub></figcaption>
+        </figure>
+        <figure class="fig">
+          <img class="fill" src="assets/img/photo_thermal_rig.jpg" alt="Cassette with a thermocouple sealed in the sample well">
+          <figcaption>Thermocouple sealed in the sample well</figcaption>
         </figure>
       </div>
-
-      <figure class="fig reveal">
-        <img src="assets/img/photo_thermal_rig.jpg" alt="Characterization build with a thermocouple sealed into the sample well">
-        <figcaption><b>Fig. 3</b> &nbsp;Characterization build. A thermocouple sealed into the sample well logs reaction-volume temperature rather than chamber-wall temperature.</figcaption>
-      </figure>
-
-      <dl class="spec reveal">
-        <div><dt>Design</dt><dd>Fusion 360</dd></div>
-        <div><dt>Fabrication</dt><dd>FDM printing, membrane casting</dd></div>
-        <div><dt>Instrumentation</dt><dd>Thermocouple logging</dd></div>
-        <div><dt>Analysis</dt><dd>Python, Matplotlib</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- ============ FOCUS ============ -->
-  <section class="section">
-    <div class="wrap">
-      <div class="split split--even reveal">
-        <div class="prose">
-          <h3>Research focus</h3>
-          <p>Isothermal DNA amplification is far more sensitive than a lateral flow assay on its own, but it requires holding a reaction at elevated temperature for roughly twenty minutes. In practice that means a heater, a controller, and a power source: the same laboratory infrastructure that a point-of-care test is meant to remove. The research question was whether a controlled thermal profile and a timed fluid transfer could both be produced from stored chemical energy and material properties alone, inside a disposable cassette that a non-technical user activates with water.</p>
-          <p>The group's wider program builds intelligent interfaces between chemical and biological systems and low-cost electronics, with a strong emphasis on manufacturable diagnostics for settings without reliable laboratory access. This project sat on the fully passive end of that spectrum: no electronics at all, with every function that would normally be handled by a circuit reassigned to a material.</p>
-        </div>
-        <div class="prose">
-          <h3>My responsibilities</h3>
-          <p>During my summer at the G&uuml;der Research Group, I set out to build a device that detects MRSA with lab-grade accuracy in the field at low cost. I worked independently, with guidance from several PhD students and postdocs across chemistry, biology, and mechanical engineering. My device combined an isothermal DNA amplification reaction with a lateral flow readout in a self-contained, self-powered cassette.</p>
-          <p>The reaction was heated by the dissolution energy of magnesium chloride and buffered by a polyethylene glycol phase change material. I designed a heating testbed and ran a 49-step gradient descent optimization on the PEG-to-MgCl<sub>2</sub> ratio, achieving an 11-minute hold within the reaction temperature window. I also designed a novel microfluidic valve system using thin polyvinyl alcohol sheets that swell and rupture when exposed to a sample.</p>
-          <p>Integrating all these elements into one 3D-printed cassette, I successfully detected low levels of MRSA in samples. I am now working remotely to complete a manuscript for this work.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ THERMAL CHARACTERIZATION ============ -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <h2>Two parameters that refuse to tune independently</h2>
-      </div>
-
-      <div class="prose narrow reveal">
-        <p>The PCM and the salt trade against each other. More MgCl<sub>2</sub> raises peak temperature and shortens the useful window; more PCM flattens the peak but can absorb so much energy that the volume never reaches temperature at all. Neither can be tuned on its own, so I swept both across 49 combinations, logging a thermocouple sealed in the sample well on every run.</p>
-        <p><b>Result:</b> the best configuration held the reaction volume inside the 37&ndash;42&nbsp;&deg;C window for roughly 11 minutes with no electrical input, and delivered product to the strip on a timescale set entirely by membrane geometry.</p>
-      </div>
-
-      <figure class="fig reveal">
-        <img src="assets/img/plot_r09.png" alt="Temperature versus time trace for run R09: the reaction volume rises to about 44 degrees Celsius, then decays slowly through the 37 to 42 degree Celsius window">
-        <figcaption><b>Fig. 4</b> &nbsp;Best configuration (R09, 1800&nbsp;mg PCM / 500&nbsp;mg MgCl<sub>2</sub>, syringe delivery). The charge drives the volume to roughly 44&nbsp;&deg;C within two minutes; the PCM then returns that heat slowly as it crystallizes, carrying the volume down through the 37&ndash;42&nbsp;&deg;C window for about 11 minutes before it falls out the bottom.</figcaption>
-      </figure>
-
-      <figure class="fig reveal">
-        <img src="assets/img/sweep_heatmap.png" alt="Heatmap of minutes within the target temperature window across a seven by seven parameter sweep">
-        <figcaption><b>Fig. 5</b> &nbsp;Minutes within the 37&ndash;42&nbsp;&deg;C window across the full 7&nbsp;&times;&nbsp;7 sweep. Performance is non-monotonic in both parameters: the optimum sits on a narrow ridge near 1800&nbsp;/&nbsp;500 and falls off sharply on either side, so the operating point had to be found empirically rather than predicted.</figcaption>
-      </figure>
-
-      <figure class="fig reveal">
-        <img src="assets/img/plot_test14.png" alt="Temperature versus time trace for test 14 showing a sharp peak and long decay">
-        <figcaption><b>Fig. 6</b> &nbsp;A less successful point in the sweep (1600&nbsp;&micro;L PCM / 350&nbsp;mg MgCl<sub>2</sub>). Too little PCM relative to the charge: the volume overshoots past 53&nbsp;&deg;C and then decays straight through the window instead of sitting in it.</figcaption>
+      <figure class="fig reveal" style="margin:1rem 0 0;">
+        <img src="assets/img/sweep_heatmap.png" alt="Table of minutes in the temperature window for 49 combinations of PEG and magnesium chloride">
+        <figcaption>Minutes in the window for each mix</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- ============ VALVE ============ -->
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <h2>Timing as a material property</h2>
-      </div>
-
-      <div class="split reveal">
-        <div class="prose">
-          <p>Product must not reach the strip early, because flow before amplification completes destroys the sensitivity gain the heater exists to produce. With no power available, timing had to become a material property, so I used a PVA membrane sized to swell and rupture at the end of the window.</p>
-          <p>Casting condition sets both the rupture time and how cleanly the membrane fails, so I screened PVA concentration (w/v), cast volume, and plasticizer additions by running a tracer dye on real lateral flow sample pads. Each run therefore reported two things: when the membrane opened, and how.</p>
-          <p>I characterized the swelling mechanics through 100+ trials, creating a model that relates the sheet's areal mass to sample breakthrough time.</p>
-        </div>
-
+      <div class="section__head"><h2>Valve</h2></div>
+      <p class="blurb">The sample has to stay off the strip until amplification finishes. I designed a valve from a thin polyvinyl alcohol sheet that swells and bursts when it gets wet. After 100+ trials I had a model that predicts burst time from the sheet&rsquo;s areal mass.</p>
+      <div class="shots shots--wide reveal">
         <figure class="fig">
-          <img src="assets/img/pva_stock.png" alt="Bottle of poly(vinyl alcohol), Mw 85,000-124,000, 99+% hydrolyzed" width="360" height="360">
-          <figcaption><b>Fig. 7</b> &nbsp;The valve stock. Poly(vinyl alcohol), Mw 85,000&ndash;124,000, 99+% hydrolyzed. Membranes were cast from this grade across a range of concentrations, cast volumes, and plasticizer additions.</figcaption>
-        </figure>
-      </div>
-
-      <div class="fig-pair reveal">
-        <figure class="fig">
-          <img src="assets/img/valve_before.jpg" alt="Three valve units mid-test with dye fully retained and sample pads dry, labeled by casting condition">
-          <figcaption><b>Fig. 8</b> &nbsp;Mid-test, before breakthrough. Dye fully retained, pads dry. Units labeled in frame by casting condition (PVA w/v %, cast volume).</figcaption>
+          <img class="fill" src="assets/img/photo_valve_array.jpg" alt="Five valve units with dye breaking through onto the pads">
+          <figcaption>Valves after breakthrough</figcaption>
         </figure>
         <figure class="fig">
-          <img src="assets/img/valve_after.jpg" alt="Five valve units after breakthrough showing dye fronts of differing quality on the sample pads">
-          <figcaption><b>Fig. 9</b> &nbsp;After breakthrough. The dye front on the pad distinguishes clean release (center) from partial rupture; running units in parallel exposed the build-to-build timing scatter.</figcaption>
+          <img class="fill" src="assets/img/valve_before.jpg" alt="Three valve units before breakthrough, pads still dry">
+          <figcaption>Before breakthrough, pads dry</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- ============ VALIDATION ============ -->
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <h2>Proof of function, not a performance number</h2>
-      </div>
-      <div class="split reveal">
-        <div class="prose">
-          <p>With both subsystems characterized, I ran a limited end-to-end trial amplifying the <i>mecA</i> resistance gene from MRSA inside the cassette, confirming product by gel electrophoresis. The summer ended before I could repeat it at the replicate count a sensitivity claim would need, so it stands as proof of function rather than a performance number.</p>
-          <p>The honest limitations are the ones worth naming. The thermal optimum sits on a narrow ridge, which means manufacturing tolerance on charge mass matters more than it should; the valve shows build-to-build timing scatter that a tighter casting process would need to close; and 11 minutes in window is short of the 20 the protocol nominally wants. Each of those is a next experiment rather than a dead end.</p>
-        </div>
-
-        <figure class="fig">
-          <img src="assets/img/dna_meca.png" alt="Illustration of a DNA double helix" width="578" height="502">
-          <figcaption><b>Fig. 10</b> &nbsp;The target. <i>mecA</i> is the methicillin-resistance gene carried by MRSA; amplifying it inside the cassette is what the thermal and valve subsystems exist to make possible. Illustration, not experimental data.</figcaption>
-        </figure>
-      </div>
-
-      <div class="btn-row reveal" style="margin-top:2.4rem;">
+      <div class="section__head"><h2>Result</h2></div>
+      <p class="blurb">The assembled cassette detected low levels of MRSA, and I confirmed the amplified <i>mecA</i> gene on a gel. I haven&rsquo;t run enough repeats to claim a sensitivity number. I&rsquo;m finishing the manuscript remotely.</p>
+      <p class="blurb">PI: Prof. Firat G&uuml;der, Department of Bioengineering.</p>
+      <div class="btn-row">
         <a class="btn btn--ghost" href="research-ctc.html">Next project &rarr;</a>
+        <a class="btn btn--ghost" href="research.html">All research</a>
       </div>
     </div>
   </section>

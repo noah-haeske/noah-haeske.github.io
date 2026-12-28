@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/project.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,77 +28,37 @@
 
 <main id="main">
 
-  <section class="page-head">
+  <section class="page-head page-head--tight">
     <div class="wrap">
-      <p class="label"><a href="research.html" style="color:inherit;text-decoration:none;">&larr; Research</a> &nbsp;/&nbsp; Project 02</p>
+      <p class="label"><a href="research.html" style="color:inherit;text-decoration:none;">&larr; Research</a> &nbsp;/&nbsp; Fan Lab, University of Florida</p>
       <h1>Lateral Filter Array Microfluidics for Circulating Tumor Cell Isolation</h1>
-      <p class="lede">There are a handful of tumor cells in a tube of blood containing billions of everything else. Finding them is a separation problem, and the geometry of the channel is what does the separating.</p>
+      <p class="lede">I work on microfluidic chips that detect cancer by catching rare tumor cells in a blood sample.</p>
     </div>
   </section>
 
-  <!-- ============ REQUIRED PROJECT METADATA ============ -->
-  <div class="wrap">
-    <dl class="spec reveal">
-      <div><dt>Principal Investigator</dt><dd>Prof. Z. Hugh Fan</dd></div>
-      <div><dt>Institution</dt><dd>University of Florida</dd></div>
-      <div><dt>Department</dt><dd>Mechanical &amp; Aerospace Engineering</dd></div>
-      <div><dt>Group</dt><dd>Interdisciplinary Microsystems Group</dd></div>
-      <div><dt>Affiliation</dt><dd>Aug 2025 &ndash; present</dd></div>
+  <div class="wrap" style="padding-bottom:clamp(1.8rem,3.5vw,2.8rem);">
+    <figure class="fig fig--full reveal" style="margin:1rem 0 0;">
+      <img src="assets/img/ctc_device.jpg" alt="Lateral filter array chip filled with red dye next to a penny">
+      <figcaption>Dye-filled chip next to a penny. Blood runs down the main channel and the side filters catch the larger tumor cells.</figcaption>
+    </figure>
+    <dl class="stats reveal">
+      <div><dt>Chips built and tested</dt><dd>200+</dd></div>
+      <div><dt>Clinical samples</dt><dd>UF Health Shands</dd></div>
+      <div><dt>Accepted in</dt><dd>Lab on a Chip</dd></div>
     </dl>
   </div>
 
-  <!-- ============ FOCUS ============ -->
-  <section class="section" style="margin-top: clamp(2.5rem, 5vw, 3.5rem);">
-    <div class="wrap">
-      <div class="prose narrow reveal">
-        <h3>Research focus</h3>
-        <p>Circulating tumor cells are shed into the bloodstream by solid tumors, and capturing them from a routine blood draw offers a route to cancer diagnosis and monitoring that does not require a biopsy. The difficulty is abundance: the target cells are vanishingly rare against a background of red and white blood cells, so any capture method has to be both highly selective and gentle enough that the cells survive to be analysed.</p>
-        <p>The lateral filter array microfluidic device addresses this with geometry. A serpentine main channel carries the bulk of the sample while an array of side filters, sized between the diameters of a blood cell and a tumor cell, traps the larger cells off the main flow path. Because the filters sit lateral to the flow rather than across it, the device resists the clogging that limits conventional membrane filtration. My work concerns the relationship between that geometry and how well it actually captures, and pairs the physical separation with the chemistry that has to happen downstream.</p>
-
-        <h3>My responsibilities</h3>
-        <p>In the Fan Lab, I work on microfluidic devices that detect cancer by isolating rare circulating tumor cells in the bloodstream. I built a COMSOL model of a lateral filter array device and used it to relate the flow rate of blood samples to the capture efficiency of tumor cells. I fabricated and tested over 200 devices by soft lithography and validated the model with clinical samples from UF Health Shands Hospital.</p>
-        <p>I used DAPI/panCK/CD45 immunofluorescence to image cells and wrote a custom ImageJ script for counting them. This work was just accepted in <i>Lab on a Chip</i>.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ MEDIA ============ -->
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <h2>Device and data</h2>
-      </div>
-
-      <figure class="fig reveal">
-        <img src="assets/img/ctc_device.jpg" alt="Lateral filter array microfluidic device filled with red dye on a glass slide, a penny beside it for scale">
-        <figcaption><b>Fig. 1</b> &nbsp;A lateral filter array device, dye-filled to make the channel network visible, with a penny for scale. The serpentine main channel carries the bulk of the sample; the fine comb structures branching off it are the filter arrays where larger cells are trapped off the flow path.</figcaption>
+      <div class="section__head"><h2>What I did</h2></div>
+      <p class="blurb">I built a COMSOL model that relates blood flow rate to how many tumor cells the chip captures. I made and tested over 200 chips by soft lithography and validated the model on clinical samples from Shands Hospital.</p>
+      <p class="blurb">To find captured cells I stained for DAPI, panCK and CD45, imaged them, and counted them with an ImageJ script I wrote.</p>
+      <figure class="fig reveal" style="margin:1rem 0 0;">
+        <img src="assets/img/ctc_cells.jpg" alt="Fluorescence panels of a captured tumor cell and a white blood cell">
+        <figcaption><b>A</b> Tumor cell, positive for panCK/CSV. <b>B</b> White blood cell, positive for CD45.</figcaption>
       </figure>
-
-      <figure class="fig reveal">
-        <img src="assets/img/ctc_cells.jpg" alt="Fluorescence microscopy panels showing a captured cell positive for panCK and CSV-FITC and negative for CD45, alongside a CD45-positive leukocyte">
-        <figcaption><b>Fig. 2</b> &nbsp;Immunofluorescence readout distinguishing a captured tumor cell from a leukocyte. <b>A</b> is DAPI-positive and panCK/CSV-FITC-positive but CD45-negative, the signature of a circulating tumor cell. <b>B</b> is CD45-positive, identifying a white blood cell that made it through the filter. Deciding between these two on every captured object is what makes capture efficiency a number worth measuring.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ METHODS ============ -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <h2>Methods</h2>
-      </div>
-      <dl class="spec reveal">
-        <div><dt>Modelling</dt><dd>COMSOL Multiphysics</dd></div>
-        <div><dt>Fabrication</dt><dd>Mask design, soft lithography</dd></div>
-        <div><dt>Readout</dt><dd>DAPI/panCK/CD45 immunofluorescence, custom ImageJ script</dd></div>
-        <div><dt>Validation</dt><dd>Clinical samples, UF Health Shands</dd></div>
-      </dl>
-
-      <div class="prose narrow reveal" style="margin-top:2.4rem;">
-        <p></p>
-      </div>
-
-      <div class="btn-row reveal" style="margin-top:2.4rem;">
+      <p class="blurb" style="margin-top:1rem;">PI: Prof. Z. Hugh Fan, Interdisciplinary Microsystems Group. August 2025 to present.</p>
+      <div class="btn-row">
         <a class="btn btn--ghost" href="research-cassette.html">&larr; Previous project</a>
         <a class="btn btn--ghost" href="research-vlead.html">Next project &rarr;</a>
       </div>

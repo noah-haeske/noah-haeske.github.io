@@ -4,22 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supersonic Active Control Testing Vehicle &middot; Noah Haeske</title>
-<meta name="description" content="Current project: Dizzy, a Mach 1.57, 21,700 ft solid-motor test vehicle that flies the full-scale vehicle's canards, recovery, and avionics before the full-scale vehicle does. Florida Rocket Lab, University of Florida.">
+<meta name="description" content="Dizzy, a Mach 1.57 solid-motor rocket that flight tests canards, avionics and recovery for Florida Rocket Lab. Structure, FEA, thermal model and joint design by Noah Haeske.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<style>
-  /* Page-local: the impulse estimate and the small data tables */
-  .eq {
-    font-family: var(--mono); font-size: .86rem; line-height: 1.7;
-    border-left: 2px solid var(--rule); padding: .5rem 0 .5rem 1rem; margin: 1.2rem 0;
-    overflow-x: auto;
-  }
-  .eq span { display: block; white-space: nowrap; }
-  .table-wrap { overflow-x: auto; margin: 1.8rem 0; }
-  .transcript td.num, .transcript th.num { text-align: center; width: 3rem; font-variant-numeric: tabular-nums; }
-</style>
+<link rel="stylesheet" href="assets/css/project.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,395 +28,143 @@
 
 <main id="main">
 
-  <section class="page-head">
+  <section class="page-head page-head--tight">
     <div class="wrap">
-      <p class="label"><a href="projects.html" style="color:inherit;text-decoration:none;">&larr; Projects</a> &nbsp;/&nbsp; Florida Rocket Lab &nbsp;/&nbsp; In progress</p>
+      <p class="label"><a href="projects.html" style="color:inherit;text-decoration:none;">&larr; Projects</a> &nbsp;/&nbsp; Florida Rocket Lab</p>
       <h1>Supersonic Active Control Testing Vehicle</h1>
-      <p class="lede">I am the responsible engineer for Dizzy, a supersonic test vehicle designed to validate active aerodynamic control. It is predicted to reach Mach&nbsp;1.57 and 21,700&nbsp;ft on a commercial solid motor, flight testing the avionics, active control, and recovery subsystems for a future liquid rocket.</p>
+      <p class="lede">I'm the responsible engineer for Dizzy, a supersonic rocket that flight tests the canards, avionics and recovery system for our liquid rocket.</p>
     </div>
   </section>
 
-  <!-- ============ LEAD IMAGE ============ -->
-  <div class="wrap">
-    <figure class="fig reveal" style="margin-top:0;">
-      <img src="assets/img/frl_dizzy_render.jpg" alt="CAD render of Dizzy from the side: swept carbon fiber fins at the aft end, a red fiberglass body tube over the motor, then the canard section and a silver nose cone">
-      <figcaption><b>Fig. 1</b> &nbsp;Dizzy at preliminary design review. Aft to fore: the full-scale vehicle's fin can, the solid motor section, the canards, and the unmodified full-scale forward sections.</figcaption>
+  <div class="wrap" style="padding-bottom:clamp(1.8rem,3.5vw,2.8rem);">
+    <figure class="fig reveal" style="margin:1rem 0 0;">
+      <img src="assets/img/frl_dizzy_render.jpg" alt="CAD render of Dizzy: carbon fiber fins, red fiberglass body tube, canards, silver nose cone">
+      <figcaption>Dizzy, 8&nbsp;ft long and 63&nbsp;lb with the motor.</figcaption>
     </figure>
-  </div>
-
-  <!-- ============ STATUS BANNER ============ -->
-  <div class="wrap">
-    <div class="specsheet reveal">
-      <section class="specsheet__row">
-        <p class="specsheet__label">Status &middot; active</p>
-        <dl class="spec specsheet__items">
-          <div><dt>Stage</dt><dd>PDR complete &rarr; CDR early Jan&nbsp;2027</dd></div>
-          <div><dt>Target launch</dt><dd>Late Feb 2027, North Texas</dd></div>
-          <div><dt>Organization</dt><dd>Florida Rocket Lab, University of Florida</dd></div>
-          <div><dt>Role</dt><dd>Vehicle Engineer, responsible engineer for Dizzy</dd></div>
-        </dl>
-      </section>
-      <section class="specsheet__row">
-        <p class="specsheet__label">Vehicle (OpenRocket)</p>
-        <dl class="spec specsheet__items">
-          <div><dt>Length</dt><dd>96.7&nbsp;in</dd></div>
-          <div><dt>Max diameter</dt><dd>6.17&nbsp;in</dd></div>
-          <div><dt>Mass with motor</dt><dd>63.2&nbsp;lb</dd></div>
-          <div><dt>Mass without motor</dt><dd>33.1&nbsp;lb</dd></div>
-          <div><dt>Motor</dt><dd>AMW N4000BB, 98&nbsp;mm</dd></div>
-          <div><dt>Static margin</dt><dd>2.33&nbsp;cal at M&nbsp;=&nbsp;0.3</dd></div>
-        </dl>
-      </section>
-      <section class="specsheet__row">
-        <p class="specsheet__label">Predicted flight</p>
-        <dl class="spec specsheet__items">
-          <div><dt>Apogee</dt><dd>21,702&nbsp;ft</dd></div>
-          <div><dt>Max velocity</dt><dd>527&nbsp;m/s (M&nbsp;1.57)</dd></div>
-          <div><dt>Max acceleration</dt><dd>19.2&nbsp;g</dd></div>
-          <div><dt>Burn time</dt><dd>4.1&nbsp;s</dd></div>
-          <div><dt>Liftoff T/W</dt><dd>19 : 1</dd></div>
-        </dl>
-      </section>
+    <dl class="stats reveal">
+      <div><dt>Top speed</dt><dd>Mach 1.57</dd></div>
+      <div><dt>Altitude</dt><dd>21,700 ft</dd></div>
+      <div><dt>Acceleration</dt><dd>19.2 g</dd></div>
+      <div><dt>Peak thrust</dt><dd>1,236 lbf</dd></div>
+      <div><dt>Launch</dt><dd>Feb 2027</dd></div>
+    </dl>
+    <div class="shots shots--3 shots--wide reveal">
+      <figure class="fig">
+        <img src="assets/img/frl_dizzy_fea_bulkhead.jpg" alt="Ansys stress plot of the forward bulkhead, peak 7,171 psi">
+        <figcaption>Forward bulkhead under thrust, 7,171&nbsp;psi peak</figcaption>
+      </figure>
+      <figure class="fig">
+        <img class="fill" src="assets/img/frl_canard_card.png" alt="CAD side view of the canard mechanism, a bevel gear set driving two canards">
+        <figcaption>Canard drive</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="assets/img/frl_dizzy_fea_fwd_ring.jpg" alt="Ansys stress plot of the forward retaining ring, peak 8,798 psi">
+        <figcaption>Forward retaining ring, 8,798&nbsp;psi peak</figcaption>
+      </figure>
     </div>
   </div>
 
-  <!-- ============ MY WORK ============ -->
-  <section class="section" style="margin-top: clamp(2.5rem, 5vw, 3.5rem);">
-    <div class="wrap">
-      <div class="section__head">
-        <h2>What I designed</h2>
-      </div>
-      <div class="prose reveal">
-        <p>I designed a modular thrust structure that uses an aluminum bulkhead and stepped aluminum retaining rings so the vehicle can accept solid motors of different sizes, allowing my team to test systems at any speed or altitude. I verified it against a 1,236&nbsp;lbf peak thrust and a 736&nbsp;lbf recovery opening load with Roark's plate and bearing hand calculations, then used Ansys FEA to confirm the stresses and mass-optimize the part.</p>
-        <p>I wrote a MATLAB script that calculates the aerodynamic bending moment at max&nbsp;q for each section, which let me size screwed fiberglass joints for a 7.5&ndash;10&deg; angle of attack and replace epoxy near the hot motor case. I also built a transient lumped-capacitance model of the motor case heat soak and used it to design a grooved basswood centering ring. The grooves cut the peak temperature at the bond to the carbon fiber airframe by 11&nbsp;&deg;C, to 95&nbsp;&deg;C, and my hand calculation matched an Ansys transient thermal study within 1.1&nbsp;&deg;C.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WHY ============ -->
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <h2>Why fly it small first</h2>
-      </div>
-
-      <div class="prose reveal">
-        <p>The full-scale vehicle, Vertigo, steers with active canards. Canard authority changes character as a vehicle goes transonic, so a control scheme that behaves on paper still has to be flown. Dizzy is the cheapest way to put the controller in front of that transition before it flies on the full-scale airframe.</p>
-        <p>Everything forward of the propellant tank is carried over from Vertigo exactly as it is: nose cone, recovery bay, avionics, and the canard section. The fin can carries over too. Only the liquid propulsion system comes out, replaced by a 98&nbsp;mm commercial solid motor inside a short body tube. Dizzy is not a stand-in for the full-scale hardware; it is the full-scale hardware on a different motor.</p>
-      </div>
-
-      <figure class="fig reveal">
-        <img src="assets/img/frl_dizzy_cutaway.jpg" alt="CAD section view of Dizzy along its length, showing the motor case filling the aft body tube, the bulkhead and retaining ring ahead of it, and the canard mechanism, avionics, and recovery hardware inside the forward sections">
-        <figcaption><b>Fig. 2</b> &nbsp;Section view. The motor fills the aft airframe; everything ahead of the forward retaining ring is unmodified Vertigo hardware.</figcaption>
+      <div class="section__head"><h2>Thrust structure</h2></div>
+      <p class="blurb">I designed the aluminum bulkhead and stepped retaining rings that carry the motor&rsquo;s thrust into the airframe. The rings let us swap in solid motors of different sizes. I checked the parts with Roark&rsquo;s plate and bearing calculations, then mass-optimized them with Ansys FEA.</p>
+      <figure class="fig reveal" style="margin:1rem 0 0;">
+        <img src="assets/img/frl_dizzy_exploded.png" alt="Exploded view of Dizzy with each part labeled, from aft centering ring to nose cone">
+        <figcaption>Everything ahead of the forward ring comes straight off the liquid rocket.</figcaption>
       </figure>
-
-      <div class="table-wrap reveal">
-        <table class="transcript">
-          <caption>Test objectives and the data each one buys</caption>
-          <thead>
-            <tr><th>What Dizzy has to do</th><th>Data acquired</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Fly a 6&nbsp;in airframe with the real fins and canards</td><td>Whole-vehicle drag coefficient; lift coefficients of the fins and canards</td></tr>
-            <tr><td>Fly a roll program on the canards and reach Mach&nbsp;1.5</td><td>Normal force coefficients of the fins and canards, roll damping coefficients, stability margin, vibration, roll reversal</td></tr>
-            <tr><td>Fly the full Vertigo forward section</td><td>Flight test of the reefed recovery system, the avionics, and a water payload; a full rehearsal of launch operations</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="fig-pair reveal">
+      <div class="shots shots--3 reveal">
         <figure class="fig">
-          <img src="assets/img/frl_canard_side.png" alt="CAD side view of the canard actuation mechanism inside the body tube: a central bevel gear set drives shafts out through bearing blocks and shaft collars to the two canards on either side of the airframe, all mounted on a bulkhead">
-          <figcaption><b>Fig. 3</b> &nbsp;Canard actuation mechanism, side view. The gear set at the center drives the shafts that run out through the airframe wall to each canard.</figcaption>
+          <img src="assets/img/frl_dizzy_bulkhead.jpg" alt="CAD of the forward bulkhead">
+          <figcaption>Forward bulkhead</figcaption>
         </figure>
         <figure class="fig">
-          <img src="assets/img/frl_canard_top.png" alt="CAD overhead view of the canard actuation mechanism on its circular bulkhead: a center pinion between two bevel gears, shafts supported by bearing blocks running out to the canards on each side, and two rectangular pass-through cutouts in the plate">
-          <figcaption><b>Fig. 4</b> &nbsp;The same mechanism from above, on its mounting bulkhead.</figcaption>
+          <img src="assets/img/frl_dizzy_fwd_ring.jpg" alt="CAD of the forward retaining ring with two rows of screw holes">
+          <figcaption>Forward retaining ring</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="assets/img/frl_dizzy_fincan_ring.jpg" alt="CAD of the stepped fin can retaining ring">
+          <figcaption>Fin can retaining ring</figcaption>
         </figure>
       </div>
-
-      <figure class="fig reveal">
-        <img src="assets/img/frl_fullscale_profile.png" alt="OpenRocket simulation of the full-scale vehicle: altitude, vertical velocity, and vertical acceleration against time. Altitude peaks near 30,800 ft at about 42 s; velocity peaks near 2,000 ft/s at motor burnout around 6 s. Hand annotations along the time axis mark the subsonic, transonic, supersonic, transonic, and subsonic phases of the boost and coast.">
-        <figcaption><b>Fig. 5</b> &nbsp;Simulated flight profile of the full-scale vehicle. The annotations along the time axis mark where it passes from subsonic through transonic to supersonic and back down. Dizzy is sized to recreate this profile, so the canards and avionics see the same range of dynamics they will on Vertigo.</figcaption>
+      <figure class="fig reveal" style="margin:1rem 0 0;">
+        <img src="assets/img/frl_dizzy_cutaway.jpg" alt="Section view along the length of Dizzy">
+        <figcaption>Cutaway. The motor fills the back half.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- ============ MOTOR ============ -->
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <h2>Sizing and sourcing the motor</h2>
-      </div>
-
-      <div class="prose reveal">
-        <p>A lower bound on total impulse comes from the momentum the vehicle needs at burnout plus the gravity loss during the burn, with drag left out:</p>
-        <p class="eq"><span>I<sub>total</sub> &ge; m<sub>bo</sub>v<sub>bo</sub> + m&#772; g t<sub>b</sub></span><span>&asymp; (20.3&nbsp;kg)(515&nbsp;m/s) + (23&nbsp;kg)(9.81&nbsp;m/s&sup2;)(4&nbsp;s)</span><span>&asymp; 11,360&nbsp;N&middot;s</span></p>
-        <p>That already lands in the N class (10,240 to 20,480&nbsp;N&middot;s) before drag is counted. The OpenRocket model with drag agrees: on an N4000 it reaches 21,702&nbsp;ft and Mach&nbsp;1.57.</p>
-        <p>Finding one was the harder problem. Large solid motors are in short supply right now: one major manufacturer is not selling, and the other quoted a 44-week lead time. We went with Animal Motor Works, a smaller Tripoli and NAR certified manufacturer, and will fly their N4000BB (&ldquo;Blue Baboon&rdquo; propellant) in a 98&nbsp;mm case loaned by AMW. An outside mentor with a Level&nbsp;3 certification is supporting the purchase and will be on site when the motor is assembled.</p>
-      </div>
-
-      <figure class="fig reveal">
-        <img src="assets/img/frl_dizzy_ork.png" alt="OpenRocket side profile of Dizzy: 96.701 in long, 6.17 in maximum diameter, 33.1 lb without motor and 63.2 lb with motor. CG at 50.566 in and CP at 64.967 in for 2.33 cal of stability at M = 0.3. Flight summary on an N4000: apogee 21,702 ft, max velocity 527 m/s (Mach 1.567), max acceleration 188 m/s squared.">
-        <figcaption><b>Fig. 6</b> &nbsp;OpenRocket model. CG at 50.6&nbsp;in and CP at 65.0&nbsp;in give 2.33&nbsp;cal of static margin at M&nbsp;=&nbsp;0.3. Peak acceleration is 188&nbsp;m/s&sup2;.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ STRUCTURE ============ -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <h2>Thrust structure</h2>
-      </div>
-
-      <div class="prose reveal">
-        <p>The number of parts unique to Dizzy is kept as small as it can be. Each one exists either to carry thrust into the airframe or to adapt existing Vertigo hardware to the motor section.</p>
-      </div>
-
-      <figure class="fig reveal">
-        <img src="assets/img/frl_dizzy_exploded.png" alt="Exploded view of Dizzy, labeled aft to fore: aft centering ring, Vertigo fin can, fin can retaining ring, red body tube, 98 mm motor, retention bolt, forward retaining ring and forward bulkhead, and the unmodified Vertigo forward sections">
-        <figcaption><b>Fig. 7</b> &nbsp;Exploded view, aft to fore.</figcaption>
-      </figure>
-
-      <div class="table-wrap reveal">
-        <table class="transcript">
-          <caption>Parts unique to Dizzy</caption>
-          <thead>
-            <tr><th>Component</th><th>Purpose</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Forward bulkhead</td><td>Primary thrust member</td></tr>
-            <tr><td>Center retention bolt</td><td>Holds the motor in before launch and during recovery</td></tr>
-            <tr><td>Forward retaining ring</td><td>Couples the full Vertigo forward sections to the aft aerostructure</td></tr>
-            <tr><td>Fin can retaining ring</td><td>Couples the fin can to the body tube</td></tr>
-            <tr><td>Aft centering ring</td><td>Centers the motor at the nozzle exit plane and insulates the airframe from the case</td></tr>
-            <tr><td>Body tube</td><td>Aerostructure around the motor</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="split split--even reveal">
-        <div class="prose">
-          <h3>Forward end: where the thrust goes in</h3>
-          <p>The forward bulkhead transfers load from the motor to the rest of the airframe. Its flange is meant to take the thrust, but the screws are sized to carry the full load on their own. A single &frac12;-13 bolt through its center threads into the motor's forward closure and holds the motor in place on the pad and under parachute.</p>
-          <p>The forward retaining ring connects the bulkhead to the canard bay. It has no shoulder, so it is sized for the full load passing through its two rows of screws, and its thickness is set by four to five threads of engagement. Screws replace epoxy here because the joint sits against the hot motor case.</p>
-        </div>
+      <div class="section__head"><h2>Motor heat</h2></div>
+      <p class="blurb">The motor case hits 227&nbsp;&deg;C at burnout, and the bond next to it has to stay under 100&nbsp;&deg;C. I modeled the heat soak by hand and designed a grooved basswood ring that only touches the case on 25% of its bore. The grooves drop the peak bond temperature by 11&nbsp;&deg;C, to 95&nbsp;&deg;C. Ansys came within 1.1&nbsp;&deg;C of my model.</p>
+      <div class="shots shots--3 reveal">
         <figure class="fig">
-          <img src="assets/img/frl_dizzy_fwd_section.png" alt="Section view of the forward end of the motor section: the motor on the left, the center retention bolt through the forward bulkhead, the retaining ring with two rows of screw holes, and the canard gear set directly forward" style="max-height:560px; width:auto; margin-inline:auto;">
-          <figcaption><b>Fig. 8</b> &nbsp;Forward joint in section. Thrust passes from the motor into the bulkhead, then through the retaining ring to the canard bay.</figcaption>
-        </figure>
-      </div>
-
-      <div class="fig-pair reveal">
-        <figure class="fig">
-          <img src="assets/img/frl_dizzy_bulkhead.jpg" alt="CAD of the forward bulkhead: a flat aluminum plate with a raised flange, a central bolt hole, and radial screw holes around the flange">
-          <figcaption><b>Fig. 9</b> &nbsp;Forward bulkhead.</figcaption>
+          <img src="assets/img/frl_dizzy_thermal_ansys.png" alt="Ansys thermal result through the basswood ring, 177 C at the case and 88 C at the skin">
+          <figcaption>Heat through the ring 14&nbsp;minutes after burnout</figcaption>
         </figure>
         <figure class="fig">
-          <img src="assets/img/frl_dizzy_fwd_ring.jpg" alt="CAD of the forward retaining ring: an aluminum ring with two rows of radial screw holes">
-          <figcaption><b>Fig. 10</b> &nbsp;Forward retaining ring, 14 threaded holes in two rows.</figcaption>
+          <img src="assets/img/frl_dizzy_aft_ring.jpg" alt="CAD render of the grooved basswood ring">
+          <figcaption>Basswood centering ring</figcaption>
         </figure>
         <figure class="fig">
-          <img src="assets/img/frl_dizzy_fincan_ring.jpg" alt="CAD of the fin can retaining ring: a stepped aluminum ring with a row of radial screw holes around its lower edge">
-          <figcaption><b>Fig. 11</b> &nbsp;Fin can retaining ring, stepped between the fin can coupler and the body tube.</figcaption>
-        </figure>
-      </div>
-
-      <div class="split split--even reveal">
-        <div class="prose">
-          <h3>Aft end: adapting the fin can</h3>
-          <p>The fin can retaining ring adapts Vertigo's existing fin can coupler to Dizzy's airframe. The coupler has a 16-hole pattern, of which Dizzy uses 12, with extra material around the holes for thread engagement. It sees axial drag from the fins and the bending moment from flying at an angle of attack.</p>
-          <p>An earlier version had a second centering ring at this joint. It was dropped after checks showed that the motor case deflects only 0.0035&nbsp;in under a 5&nbsp;g lateral load, and that holding 0.020&nbsp;in clearance at the aft ring limits thrust misalignment to 0.072&deg;, or about 1.6&nbsp;lbf of side load.</p>
-          <p>The body tube is reused from the team's previous vehicle, Mirage. It carries only bending and drag. A printed PETG drill guide slides over the end of the tube, stops on an inner lip, and locates two rows of radial holes, eight and six.</p>
-        </div>
-        <figure class="fig">
-          <img src="assets/img/frl_dizzy_tooling.jpg" alt="CAD render of a gray printed drill guide seated on the end of the red fiberglass body tube, with raised blocks at each hole location">
-          <figcaption><b>Fig. 12</b> &nbsp;Drill guide on the end of the body tube. The raised blocks guide the bit at each hole.</figcaption>
-        </figure>
-      </div>
-
-      <div class="fig-pair reveal">
-        <figure class="fig">
-          <img src="assets/img/frl_dizzy_fincan_section.png" alt="Sectional view of the joint between the fin can and the body tube: the carbon fiber fin can coupler, the aluminum fin can retaining ring, and the red body tube, with screws through the joint" style="max-height:520px; width:auto; margin-inline:auto;">
-          <figcaption><b>Fig. 13</b> &nbsp;Section through the fin can to body tube joint.</figcaption>
-        </figure>
-        <figure class="fig">
-          <img src="assets/img/frl_dizzy_aft.jpg" alt="Section view of the aft end: the motor case runs through the carbon fiber fin can, with the tapered wooden centering ring at the exit plane between the fins" style="max-height:520px; width:auto; margin-inline:auto;">
-          <figcaption><b>Fig. 14</b> &nbsp;Aft end. The motor runs through the fin can to the aft centering ring.</figcaption>
+          <img src="assets/img/frl_dizzy_aft_ring_section.png" alt="Section of the ring showing four narrow lands and wide grooves">
+          <figcaption>Section: four lands, wide air gaps</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- ============ ANALYSIS ============ -->
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <h2>Loads and margins</h2>
-      </div>
-
-      <div class="prose reveal">
-        <p>Two axial cases size the forward end: 1,236&nbsp;lbf of peak thrust, and a 736&nbsp;lbf parachute opening load that decelerates the vehicle at 15.4&nbsp;g and puts 207&nbsp;lbf on the retention bolt. I treated the bulkhead as an annular plate under an annular line load, using Roark's, and checked every screwed joint for screw shear, bearing, and shear-out.</p>
-        <p>Bending turned out to govern the joints. The MATLAB script gives shear and bending moment along the vehicle at max&nbsp;q, and the moment at each joint becomes a load per screw. The smallest margin is bearing in the bulkhead flange.</p>
-      </div>
-
-      <figure class="fig reveal">
-        <img src="assets/img/frl_dizzy_bending.png" alt="MATLAB plots of shear force and bending moment against distance from the nose cone center of pressure. Shear starts near 240 lbf and falls to about minus 750 lbf at the tail. Bending moment rises from zero to a peak of 6,999 lbf-in at 56 in, then drops back to zero." style="margin-inline:auto;">
-        <figcaption><b>Fig. 15</b> &nbsp;Shear and bending moment along the vehicle at max&nbsp;q and a 10&deg; angle of attack. The moment peaks near 7,000&nbsp;lbf&middot;in, 56&nbsp;in from the nose cone center of pressure.</figcaption>
-      </figure>
-
-      <div class="table-wrap reveal">
-        <table class="transcript">
-          <caption>Selected hand calculation results</caption>
-          <thead>
-            <tr><th>Part</th><th>Load case</th><th>Check</th><th>Margin of safety</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Forward bulkhead</td><td>Peak thrust</td><td>Plate bending</td><td>1.24</td></tr>
-            <tr><td>Forward bulkhead</td><td>Recovery</td><td>Plate bending</td><td>2.51</td></tr>
-            <tr><td>Retention bolt</td><td>Recovery</td><td>Tension</td><td>30.5</td></tr>
-            <tr><td>Forward joint</td><td>Peak thrust</td><td>Flange bearing</td><td>0.82</td></tr>
-            <tr><td>Forward joint</td><td>Max&nbsp;q bending</td><td>Lower screw shear</td><td>0.26</td></tr>
-            <tr><td>Forward joint</td><td>Max&nbsp;q bending</td><td>Fiberglass bearing</td><td>0.49</td></tr>
-            <tr><td>Forward joint</td><td>Max&nbsp;q bending</td><td>Flange bearing</td><td>0.09</td></tr>
-            <tr><td>Fin can joint</td><td>Max&nbsp;q bending</td><td>Outer coupler bearing</td><td>0.64</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="prose reveal">
-        <p>Margins are on yield with the factor of safety already applied, so anything above zero passes. Ansys agreed with the plate calculations and came in slightly lower, which is the expected direction because the hand calculation assumes a pinned edge: 7,171&nbsp;psi against 7,818&nbsp;psi in thrust, and 4,297&nbsp;psi against 4,983&nbsp;psi in recovery.</p>
-      </div>
-
-      <div class="fig-pair reveal">
+      <div class="section__head"><h2>Joints</h2></div>
+      <p class="blurb">Epoxy softens near the motor, so I used screws. I wrote a MATLAB script that finds the bending moment along the rocket at max&nbsp;q and sized the joints for a 7.5&ndash;10&deg; angle of attack.</p>
+      <div class="shots reveal">
         <figure class="fig">
-          <img src="assets/img/frl_dizzy_fea_bulkhead.jpg" alt="Ansys von Mises stress plot of the forward bulkhead under thrust, peaking at 7,171 psi at the fillet between plate and flange">
-          <figcaption><b>Fig. 16</b> &nbsp;Forward bulkhead, thrust case. Peak stress 7,171&nbsp;psi at the fillet.</figcaption>
+          <img src="assets/img/frl_dizzy_bending.png" alt="MATLAB plots of shear and bending moment along the rocket, peaking near 7,000 lbf-in">
+          <figcaption>Bending peaks near 7,000&nbsp;lbf&middot;in at 10&deg;</figcaption>
         </figure>
         <figure class="fig">
-          <img src="assets/img/frl_dizzy_fea_fwd_ring.jpg" alt="Ansys von Mises stress plot of the forward retaining ring under thrust with exaggerated deformation, peaking at 8,798 psi at a lower screw hole">
-          <figcaption><b>Fig. 17</b> &nbsp;Forward retaining ring, thrust case. Peak stress 8,798&nbsp;psi at a lower hole; deformation is exaggerated.</figcaption>
-        </figure>
-        <figure class="fig">
-          <img src="assets/img/frl_dizzy_fea_fincan_ring.jpg" alt="Ansys von Mises stress plot of the fin can retaining ring, peaking at 3,861 psi at a lower screw hole">
-          <figcaption><b>Fig. 18</b> &nbsp;Fin can retaining ring. Peak stress 3,861&nbsp;psi at a lower hole.</figcaption>
+          <img src="assets/img/frl_dizzy_tooling.jpg" alt="CAD of a printed drill guide on the end of the red body tube">
+          <figcaption>Printed drill guide for the fiberglass tube</figcaption>
         </figure>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ THERMAL ============ -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <h2>Keeping motor heat out of the airframe</h2>
-      </div>
-
-      <div class="split split--even reveal">
-        <div class="prose">
-          <p>The aft centering ring locates the motor case sideways and carries no thrust. Its real job is thermal. The case is at 227&nbsp;&deg;C at burnout and cools slowly, and the silicone (RTV) bond between the ring and the carbon fiber has to stay at or below 100&nbsp;&deg;C.</p>
-          <p>I grooved the bore so that only 25% of it touches the case, on four 0.125&nbsp;in lands spread over the ring's 2&nbsp;in height, and the air gaps between them slow the heat entering the wood. The grooves run around the ring instead of along it, so it can be turned on a lathe, and the RTV can be cut out with a razor.</p>
-          <p>To pick the material I built a transient lumped-capacitance model from the case through the lands and gaps, the wood, the RTV, and the carbon fiber, out to convection and radiation at the skin. Grooved birch still peaked above the limit. Grooved basswood came in under it, about 14 minutes after burnout.</p>
-        </div>
+      <details class="more">
+        <summary>Hand calculation margins</summary>
         <div>
-          <figure class="fig">
-            <img src="assets/img/frl_dizzy_aft_ring.jpg" alt="CAD render of the aft centering ring: a thick, slightly tapered basswood ring with grooves around its bore">
-            <figcaption><b>Fig. 19</b> &nbsp;Aft centering ring in basswood.</figcaption>
-          </figure>
-          <figure class="fig" style="margin-top:1rem;">
-            <img src="assets/img/frl_dizzy_aft_ring_section.png" alt="Section through the aft centering ring showing four narrow lands separated by wide grooves in the bore, and a tapered outer wall">
-            <figcaption><b>Fig. 20</b> &nbsp;Section. Four lands touch the case; the outside tapers 5&deg;.</figcaption>
-          </figure>
+          <table class="transcript">
+            <thead><tr><th>Part</th><th>Load case</th><th>Check</th><th>Margin</th></tr></thead>
+            <tbody>
+              <tr><td>Forward bulkhead</td><td>Thrust, 1,236&nbsp;lbf</td><td>Plate bending</td><td>1.24</td></tr>
+              <tr><td>Forward bulkhead</td><td>Recovery, 207&nbsp;lbf</td><td>Plate bending</td><td>2.51</td></tr>
+              <tr><td>Forward joint</td><td>Max&nbsp;q bending</td><td>Screw shear</td><td>0.26</td></tr>
+              <tr><td>Forward joint</td><td>Max&nbsp;q bending</td><td>Fiberglass bearing</td><td>0.49</td></tr>
+              <tr><td>Forward joint</td><td>Max&nbsp;q bending</td><td>Flange bearing</td><td>0.09</td></tr>
+              <tr><td>Fin can joint</td><td>Max&nbsp;q bending</td><td>Coupler bearing</td><td>0.64</td></tr>
+            </tbody>
+          </table>
+          <p class="fine" style="margin-top:.7rem;">Factor of safety already applied. Above zero passes.</p>
         </div>
-      </div>
-
-      <div class="split split--even reveal" style="margin-top:2rem;">
-        <div>
-          <div class="table-wrap" style="margin-top:0;">
-            <table class="transcript">
-              <caption>Peak temperature at the RTV to carbon fiber bond (limit 100&nbsp;&deg;C)</caption>
-              <thead>
-                <tr><th>Case</th><th>Birch</th><th>Basswood</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Solid ring, hand calc</td><td>121.0&nbsp;&deg;C</td><td>105.9&nbsp;&deg;C</td></tr>
-                <tr><td>Grooved ring, hand calc</td><td>104.2&nbsp;&deg;C</td><td>95.1&nbsp;&deg;C</td></tr>
-                <tr><td>Grooved ring, Ansys</td><td>103.3&nbsp;&deg;C</td><td>94.0&nbsp;&deg;C</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="prose">
-            <p>The grooves lower the basswood peak by 11&nbsp;&deg;C. The Ansys check was a 2D axisymmetric transient model that includes the case wall and the four air pockets, and it landed within 1.1&nbsp;&deg;C and 4&nbsp;seconds of the hand calculation for basswood.</p>
-          </div>
-        </div>
-        <figure class="fig">
-          <img src="assets/img/frl_dizzy_thermal_ansys.png" alt="Ansys transient thermal result for the grooved basswood ring at 860.7 s: temperature falls from 177 degrees Celsius at the motor case to 88 degrees at the outer skin. The plot below shows the case cooling from 227 degrees while the wood and outer layers warm, peak, and cool." style="max-height:620px; width:auto; margin-inline:auto;">
-          <figcaption><b>Fig. 21</b> &nbsp;Grooved basswood ring at its peak, 861&nbsp;s after burnout. Motor case on the left, carbon fiber skin on the right.</figcaption>
-        </figure>
-      </div>
+      </details>
     </div>
   </section>
 
-  <!-- ============ INTEGRATION + OPS ============ -->
   <section class="section">
     <div class="wrap">
-      <div class="section__head">
-        <h2>Integration and flight</h2>
-      </div>
-
-      <div class="prose reveal">
-        <p>Dizzy integrates in three sections: the full aft end with its centering ring, the motor with its bulkhead and retaining ring, and the full forward section. The motor slides into the aft end and the screws go in through the fiberglass, the bulkhead, and the retaining ring; the forward section then attaches to the retaining ring. The launch campaign doubles as a rehearsal of Vertigo's operations, from subsystem pre-assembly and travel through checkouts, countdown, and recovery.</p>
-      </div>
-
-      <figure class="fig reveal">
-        <img src="assets/img/frl_dizzy_integration.png" alt="Dizzy split into its three integration sections with lengths: the aft end with fin can and body tube at 53.2 in, the motor with bulkhead and retaining ring at 49.75 in, and the forward section with canards and nose cone at 43.35 in">
-        <figcaption><b>Fig. 22</b> &nbsp;The three integration sections: aft end (53.2&nbsp;in), motor with bulkhead and retainer (49.75&nbsp;in), forward section (43.35&nbsp;in). The motor section nests inside the aft end.</figcaption>
+      <div class="section__head"><h2>Flight</h2></div>
+      <p class="blurb">Dizzy flies on an N4000 solid motor from North Texas. The canards run a roll program through transonic and supersonic flight, and the parachute opens in two stages.</p>
+      <figure class="fig reveal" style="margin:1rem 0 0;">
+        <img src="assets/img/frl_dizzy_ork.png" alt="OpenRocket profile of Dizzy with center of gravity, center of pressure and predicted flight numbers">
+        <figcaption>OpenRocket model, 2.33&nbsp;cal static margin</figcaption>
       </figure>
-
-      <div class="split split--even reveal">
-        <div class="prose">
-          <h3>Flight profile</h3>
-          <ol class="steps">
-            <li><b>Liftoff, T+0&nbsp;s.</b> 19:1 thrust to weight off the rail.</li>
-            <li><b>Burnout, T+4.1&nbsp;s.</b> Peak velocity, about Mach&nbsp;1.57. The vehicle coasts back down through transonic on the way to apogee.</li>
-            <li><b>Apogee, T+33&nbsp;s.</b> About 21,700&nbsp;ft. The parachute deploys reefed.</li>
-            <li><b>Disreef, T+224&nbsp;s.</b> At 1,000&nbsp;ft AGL the parachute opens fully.</li>
-            <li><b>Landing, T+280&nbsp;s.</b></li>
-          </ol>
-        </div>
-        <div class="prose">
-          <h3>Top risks</h3>
-          <div class="table-wrap" style="margin-top:1.2rem;">
-            <table class="transcript">
-              <thead>
-                <tr><th>Risk</th><th class="num">L</th><th class="num">C</th><th class="num">Score</th><th>Mitigation</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Forward screws tear out of the fiberglass</td><td class="num">1</td><td class="num">5</td><td class="num">5</td><td>Two rows of screws in the fiberglass</td></tr>
-                <tr><td>Epoxy softens from motor heat</td><td class="num">1</td><td class="num">5</td><td class="num">5</td><td>No metal path from the motor to an epoxy joint</td></tr>
-                <tr><td>Fin can damage on landing</td><td class="num">3</td><td class="num">1</td><td class="num">3</td><td>Mostly unavoidable; low touchdown speed helps</td></tr>
-                <tr><td>Motor case failure</td><td class="num">1</td><td class="num">3</td><td class="num">3</td><td>Flying the manufacturer's own case</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WHAT'S NEXT ============ -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <h2>What comes next</h2>
-      </div>
-      <div class="prose narrow reveal">
-        <p>The hand calculations, FEA, and preliminary design review are done. Critical design review is in early January. Manufacturing of the Vertigo forward section and the Dizzy parts follows, alongside canard, recovery, avionics, and igniter testing through January and February. Assembly is in February, with launch targeted for 27&ndash;28 February 2027 and a data review after that. This page will fill in with flight data against the predictions above.</p>
-      </div>
-
-      <div class="btn-row reveal" style="margin-top:2.4rem;">
-        <a class="btn btn--ghost" href="projects-coldflow.html">&larr; Cold flow test platform</a>
+      <dl class="stats reveal">
+        <div><dt>T+0 s</dt><dd>Liftoff</dd></div>
+        <div><dt>T+4.1 s</dt><dd>Burnout</dd></div>
+        <div><dt>T+33 s</dt><dd>Apogee</dd></div>
+        <div><dt>T+224 s</dt><dd>Main chute</dd></div>
+        <div><dt>T+280 s</dt><dd>Landing</dd></div>
+      </dl>
+      <div class="btn-row reveal" style="margin-top:1.6rem;">
+        <a class="btn btn--ghost" href="projects-coldflow.html">Cold flow test stand &rarr;</a>
         <a class="btn btn--ghost" href="projects.html">All projects</a>
       </div>
     </div>
