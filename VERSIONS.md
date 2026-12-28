@@ -1,11 +1,12 @@
-# Home page: three versions
+# Home page: four versions
 
 Everything else on the site (research, projects, coursework, resume, and all
 project pages) is shared between them and was not touched.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | **Balanced.** The original hero layout with the portrait swapped for the cold flow clip running in a captioned frame, the light spec strip, then three work cards with larger media (one of them video). Portrait moved down to the about block. |
+| `index.html` | **One page (live since 2026-12-28).** All five projects on one page: scroll down for projects, sideways through each one's pictures. All its styles and script are inside the file. |
+| `index-balanced.html` | **Balanced.** The original hero layout with the portrait swapped for the cold flow clip running in a captioned frame, the light spec strip, then three work cards with larger media (one of them video). Portrait moved down to the about block. |
 | `index-media.html` | **Media-first.** Compact title bar, then a full-bleed wall of four project tiles (two video), a dark spec plate, three media-led cards, and a six-frame contact sheet. |
 | `index-classic.html` | **The previous home page**, byte for byte. |
 
@@ -15,6 +16,7 @@ file directly, for example `noahhaeske.com/index-media.html`.
 ## Switching which one is the home page
 
 ```
+cat index-balanced.html > index.html   # back to the card layout
 cat index-media.html > index.html      # media-first becomes the home page
 cat index-classic.html > index.html    # back to the original
 ```

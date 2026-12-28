@@ -4,185 +4,559 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noah Haeske &middot; Mechanical Engineering Portfolio</title>
-<meta name="description" content="Noah Haeske, mechanical engineering student at the University of Florida. Microfluidics, point-of-care diagnostics, and test instrumentation.">
+<meta name="description" content="Noah Haeske, mechanical engineering student at the University of Florida. Rockets, microfluidics and test hardware.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/home-media.css">
-<link rel="preload" as="image" href="assets/img/frl_coldflow_poster2.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #141414;
+  --red: #a11d22;      /* Dizzy's body tube */
+  --night: #0d0f14;    /* the night test */
+  --green: #6bdc22;    /* the printed cassette */
+  --steel: #c4cbe3;    /* the CAD parts */
+  --dye: #c9151c;      /* dye in the chip */
+  --gut: clamp(18px, 4vw, 64px);
+  --h: clamp(250px, 50vh, 500px);   /* height of every picture */
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 52px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.5 Archivo, "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 3px; }
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+h1, h2 { font-stretch: 125%; font-weight: 750; line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 5; display: flex; gap: 24px; background: #fff; padding: 0 var(--gut); overflow-x: auto; scrollbar-width: none; }
+.top::-webkit-scrollbar { display: none; }
+.top a { flex: none; line-height: 52px; font-size: 15px; font-weight: 500; text-decoration: none; }
+.top a:hover, .top a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.top a:last-child { margin-left: auto; }
+
+/* opening */
+.open { padding: clamp(20px, 4vh, 48px) 0 0; overflow: hidden; }
+.who { padding: 0 var(--gut); display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px 48px; align-items: end; }
+.who h1 { font-size: clamp(44px, 7.6vw, 116px); letter-spacing: -.035em; line-height: .95; }
+.who p { font-size: clamp(17px, 1.5vw, 21px); }
+.who .facts { font-size: 15px; color: #555; margin-top: 6px; }
+.fly { display: block; margin-top: clamp(12px, 3vh, 36px); }
+.fly img { width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .fly img { animation: fly 1.1s cubic-bezier(.15, .8, .25, 1); }
+  @keyframes fly { from { transform: translateX(-28%); } }
+}
+
+/* one band per project */
+.band { padding: clamp(36px, 6vh, 72px) 0 clamp(28px, 5vh, 56px); }
+.band header { padding: 0 var(--gut); display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px 48px; align-items: end; }
+.band h2 { font-size: clamp(28px, 3.5vw, 52px); }
+.band header p { max-width: 56ch; }
+.where { font-weight: 650; }
+.rocket { padding-top: 12px; }
+.stand { background: var(--night); color: #fff; }
+.mrsa  { background: var(--green); }
+.twist { background: var(--steel); }
+.chip  { background: var(--dye); color: #fff; }
+
+.stats { display: flex; flex-wrap: wrap; gap: 14px clamp(28px, 4.5vw, 72px); padding: 26px var(--gut) 0; }
+.stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.stats dt { font-size: 14px; }
+.stats dd { font-size: clamp(24px, 2.7vw, 40px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+.rocket .stats dd { color: var(--red); }
+
+/* picture strip */
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px var(--gut) 12px; }
+.chapters { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.bar button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; min-height: 44px; padding: 0; }
+.chapters button { font-size: 15px; font-weight: 550; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.chapters button:hover { text-decoration-thickness: 3px; }
+.arrows { display: flex; gap: 8px; flex: none; }
+.arrows button { width: 48px; height: 48px; border: 2px solid; border-radius: 50%; font-size: 21px; line-height: 1; }
+.arrows button:disabled { opacity: .3; cursor: default; }
+.strip {
+  display: flex; gap: 14px; align-items: flex-start; overflow-x: auto;
+  padding: 0 var(--gut) 14px; scroll-padding: 0 var(--gut);
+  scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: currentColor transparent;
+}
+.strip > * { flex: none; scroll-snap-align: start; }
+figure { width: min(calc(var(--h) * var(--r)), 100vw - 2 * var(--gut)); }
+figure.wide { width: min(calc(var(--h) * var(--r)), 1240px); }
+figure img, figure video { width: 100%; height: auto; aspect-ratio: var(--r); object-fit: contain; background: #fff; }
+figure a { display: block; cursor: zoom-in; }
+.cover img, .cover video { height: var(--h); aspect-ratio: auto; object-fit: cover; }
+.melt img { background: none; mix-blend-mode: multiply; }
+.stand figure video, .stand figure img { background: #000; }
+figcaption { font-size: 15px; line-height: 1.4; padding-top: 9px; max-width: 60ch; }
+.panel { width: min(350px, 78vw); margin-left: 10px; padding-right: 18px; }
+.panel h3 { font-size: 25px; font-stretch: 112%; line-height: 1.15; margin-bottom: 12px; }
+.panel p + p { margin-top: 12px; }
+.panel.big { width: min(520px, 100vw - 2 * var(--gut)); }
+.panel table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.35; }
+.panel th, .panel td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid #ccc; vertical-align: top; }
+.panel td:last-child, .panel th:last-child { padding-right: 0; }
+.panel p + table { margin-top: 14px; }
+.panel .note { font-size: 14px; margin-top: 10px; }
+
+/* about + contact */
+.end { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); padding: clamp(40px, 8vh, 96px) var(--gut); align-items: end; }
+.end img { width: 100%; height: auto; }
+.end > div > p { font-size: clamp(18px, 1.7vw, 23px); line-height: 1.45; max-width: 58ch; }
+.end dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; margin-top: 36px; max-width: 640px; }
+.end dt { font-size: 14px; color: #555; }
+.end dd { font-weight: 600; overflow-wrap: anywhere; }
+.fine { padding: 0 var(--gut) 28px; font-size: 14px; color: #555; }
+
+dialog { border: 0; padding: 0; background: #fff; max-width: 96vw; max-height: 94vh; }
+dialog::backdrop { background: rgb(0 0 0 / .82); }
+dialog img { width: auto; max-width: 96vw; max-height: 86vh; }
+dialog p { padding: 10px 64px 12px 14px; font-size: 15px; color: var(--ink); }
+dialog button { position: absolute; right: 6px; bottom: 2px; width: 44px; height: 44px; border: 0; background: none; color: var(--ink); font-size: 26px; cursor: pointer; }
+
+@media (max-width: 760px) {
+  .band header, .who { grid-template-columns: minmax(0, 1fr); }
+  .end { grid-template-columns: minmax(0, 1fr); }
+  .end img { max-width: 260px; }
+  :root { --h: 270px; }
+  figure { width: min(calc(var(--h) * var(--r)), 86vw); }   /* the next picture always shows at the edge */
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats dd { white-space: normal; }
+  /* on a phone the rocket stands up next to the name */
+  .open { display: grid; grid-template-columns: minmax(0, 1fr) min(27vw, 130px); align-items: center; padding: 8px 0 20px; }
+  .who { padding-right: 8px; }
+  .who h1 { font-size: 15vw; }
+  .fly { margin: 0; }
+  .fly img { width: min(27vw, 130px); animation: none; }
+}
+@media (max-width: 480px) { .end dl { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
-<header class="site-head">
-  <div class="site-head__inner">
-    <a class="brand" href="index.html">Noah Haeske <span>Mechanical Engineering</span></a>
-    <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button>
-    <nav class="nav" id="primary-nav" aria-label="Primary">
-      <a href="index.html" aria-current="page">About</a>
-      <a href="research.html">Research</a>
-      <a href="projects.html">Projects</a>
-    </nav>
-  </div>
-</header>
+<nav class="top" aria-label="Projects">
+  <a href="#rocket">Rocket</a>
+  <a href="#chip">Tumor cell chip</a>
+  <a href="#mrsa">MRSA test</a>
+  <a href="#stand">Test stand</a>
+  <a href="#twist">HIV, dengue and Zika test</a>
+  <a href="#contact">Contact</a>
+  <a href="assets/docs/Noah_Haeske_Resume.pdf" download>Resume</a>
+</nav>
 
-<main id="main">
-
-  <!-- ================= HERO ================= -->
-  <section class="hero">
-    <div class="wrap hero__grid hero__grid--media">
+<main>
+  <section class="open">
+    <div class="who">
+      <h1>Noah Haeske</h1>
       <div>
-        <p class="label">University of Florida &middot; B.S. Mechanical Engineering &middot; 2028</p>
-        <h1>Noah Haeske</h1>
-        <p class="lede" style="margin-top:.9rem; max-width:46ch;">I work from first principles across biotech and aerospace.</p>
-        <div class="btn-row">
-          <a class="btn" href="research.html">See the research</a>
-          <a class="btn btn--ghost" href="assets/docs/Noah_Haeske_Resume.pdf" download>Download Resume (PDF)</a>
-        </div>
-        <div class="hero__meta">
-          <span class="pill pill--accent">Microfluidics</span>
-          <span class="pill">Passive thermal</span>
-          <span class="pill">Test instrumentation</span>
-        </div>
+        <p>I work from first principles across biotech and aerospace.</p>
+        <p class="facts">B.S. Mechanical Engineering, University of Florida. May 2028, GPA 4.00. Research since August 2025.</p>
       </div>
+    </div>
+    <picture class="fly">
+      <source media="(max-width: 760px)" srcset="assets/img/frl_dizzy_up.jpg" width="380" height="1860">
+      <img src="assets/img/frl_dizzy_render.jpg" width="1860" height="380" alt="CAD render of Dizzy: carbon fiber fins, red fiberglass body tube, canards, silver nose cone">
+    </picture>
+  </section>
 
-      <figure class="hero-media">
-        <div class="hero-media__frame">
-          <video
-            poster="assets/img/frl_coldflow_poster2.jpg"
-            data-src="assets/video/frl_coldflow.mp4"
-            muted loop playsinline preload="none" aria-hidden="true"></video>
-          <span class="hero-media__state">Running</span>
-        </div>
-        <figcaption><b>Fig 01</b> Cold flow test, Florida Rocket Lab</figcaption>
+  <section class="band rocket" id="rocket">
+    <header>
+      <h2>Supersonic Active Control Testing Vehicle</h2>
+      <div><p class="where">Florida Rocket Lab</p><p>I&rsquo;m the responsible engineer for Dizzy, a supersonic rocket that flight tests the canards, avionics and recovery system for our liquid rocket. It&rsquo;s 8&nbsp;ft long and 63&nbsp;lb with the motor.</p></div>
+    </header>
+    <dl class="stats">
+      <div><dt>Top speed</dt><dd>Mach 1.57</dd></div>
+      <div><dt>Altitude</dt><dd>21,700 ft</dd></div>
+      <div><dt>Acceleration</dt><dd>19.2 g</dd></div>
+      <div><dt>Peak thrust</dt><dd>1,236 lbf</dd></div>
+      <div><dt>Launch</dt><dd>Feb 2027</dd></div>
+    </dl>
+    <div class="bar">
+      <div class="chapters"><button type="button" data-to="thrust">Thrust structure</button><button type="button" data-to="heat">Motor heat</button><button type="button" data-to="joints">Joints</button><button type="button" data-to="flight">Flight</button></div>
+      <div class="arrows"><button type="button" data-dir="-1" aria-label="Back">&larr;</button><button type="button" data-dir="1" aria-label="More pictures">&rarr;</button></div>
+    </div>
+    <div class="strip" tabindex="0" role="region" aria-label="Dizzy pictures, scroll sideways">
+      <figure style="--r:1.889">
+        <a href="assets/img/frl_dizzy_fea_bulkhead.jpg"><img src="assets/img/frl_dizzy_fea_bulkhead.jpg" width="1024" height="542" loading="lazy" alt="Ansys stress plot of the forward bulkhead, peak 7,171 psi"></a>
+        <figcaption>Forward bulkhead under thrust, 7,171&nbsp;psi peak</figcaption>
+      </figure>
+      <figure class="line" style="--r:1.600">
+        <a href="assets/img/frl_canard_card.png"><img src="assets/img/frl_canard_card.png" width="808" height="505" loading="lazy" alt="CAD side view of the canard mechanism, a bevel gear set driving two canards"></a>
+        <figcaption>Canard drive</figcaption>
+      </figure>
+      <figure style="--r:1.869">
+        <a href="assets/img/frl_dizzy_fea_fwd_ring.jpg"><img src="assets/img/frl_dizzy_fea_fwd_ring.jpg" width="1200" height="642" loading="lazy" alt="Ansys stress plot of the forward retaining ring, peak 8,798 psi"></a>
+        <figcaption>Forward retaining ring, 8,798&nbsp;psi peak</figcaption>
+      </figure>
+      <div class="panel" id="thrust">
+        <h3>Thrust structure</h3>
+        <p>I designed the aluminum bulkhead and stepped retaining rings that carry the motor&rsquo;s thrust into the airframe. The rings let us swap in solid motors of different sizes.</p>
+        <p>I checked the parts with Roark&rsquo;s plate and bearing calculations, then mass-optimized them with Ansys FEA.</p>
+      </div>
+      <figure class="wide" style="--r:4.265">
+        <a href="assets/img/frl_dizzy_exploded.png"><img src="assets/img/frl_dizzy_exploded.png" width="1834" height="430" loading="lazy" alt="Exploded view of Dizzy with each part labeled, from aft centering ring to nose cone"></a>
+        <figcaption>Everything ahead of the forward ring comes straight off the liquid rocket.</figcaption>
+      </figure>
+      <figure style="--r:1.398">
+        <a href="assets/img/frl_dizzy_bulkhead.jpg"><img src="assets/img/frl_dizzy_bulkhead.jpg" width="1040" height="744" loading="lazy" alt="CAD of the forward bulkhead"></a>
+        <figcaption>Forward bulkhead</figcaption>
+      </figure>
+      <figure style="--r:1.292">
+        <a href="assets/img/frl_dizzy_fwd_ring.jpg"><img src="assets/img/frl_dizzy_fwd_ring.jpg" width="1040" height="805" loading="lazy" alt="CAD of the forward retaining ring with two rows of screw holes"></a>
+        <figcaption>Forward retaining ring</figcaption>
+      </figure>
+      <figure style="--r:1.421">
+        <a href="assets/img/frl_dizzy_fincan_ring.jpg"><img src="assets/img/frl_dizzy_fincan_ring.jpg" width="1040" height="732" loading="lazy" alt="CAD of the stepped fin can retaining ring"></a>
+        <figcaption>Fin can retaining ring</figcaption>
+      </figure>
+      <figure class="wide" style="--r:5.096">
+        <a href="assets/img/frl_dizzy_cutaway.jpg"><img src="assets/img/frl_dizzy_cutaway.jpg" width="1860" height="365" loading="lazy" alt="Section view along the length of Dizzy"></a>
+        <figcaption>Cutaway. The motor fills the back half.</figcaption>
+      </figure>
+      <div class="panel" id="heat">
+        <h3>Motor heat</h3>
+        <p>The motor case hits 227&nbsp;&deg;C at burnout, and the bond next to it has to stay under 100&nbsp;&deg;C. I modeled the heat soak by hand and designed a grooved basswood ring that only touches the case on 25% of its bore.</p>
+        <p>The grooves drop the peak bond temperature by 11&nbsp;&deg;C, to 95&nbsp;&deg;C. Ansys came within 1.1&nbsp;&deg;C of my model.</p>
+      </div>
+      <figure style="--r:0.530">
+        <a href="assets/img/frl_dizzy_thermal_ansys.png"><img src="assets/img/frl_dizzy_thermal_ansys.png" width="498" height="940" loading="lazy" alt="Ansys thermal result through the basswood ring, 177 C at the case and 88 C at the skin"></a>
+        <figcaption>Heat through the ring 14&nbsp;minutes after burnout</figcaption>
+      </figure>
+      <figure style="--r:1.425">
+        <a href="assets/img/frl_dizzy_aft_ring.jpg"><img src="assets/img/frl_dizzy_aft_ring.jpg" width="1040" height="730" loading="lazy" alt="CAD render of the grooved basswood ring"></a>
+        <figcaption>Basswood centering ring</figcaption>
+      </figure>
+      <figure style="--r:2.313">
+        <a href="assets/img/frl_dizzy_aft_ring_section.png"><img src="assets/img/frl_dizzy_aft_ring_section.png" width="960" height="415" loading="lazy" alt="Section of the ring showing four narrow lands and wide grooves"></a>
+        <figcaption>Section: four lands, wide air gaps</figcaption>
+      </figure>
+      <div class="panel" id="joints">
+        <h3>Joints</h3>
+        <p>Epoxy softens near the motor, so I used screws. I wrote a MATLAB script that finds the bending moment along the rocket at max&nbsp;q and sized the joints for a 7.5&ndash;10&deg; angle of attack.</p>
+      </div>
+      <figure style="--r:1.605">
+        <a href="assets/img/frl_dizzy_bending.png"><img src="assets/img/frl_dizzy_bending.png" width="984" height="613" loading="lazy" alt="MATLAB plots of shear and bending moment along the rocket, peaking near 7,000 lbf-in"></a>
+        <figcaption>Bending peaks near 7,000&nbsp;lbf&middot;in at 10&deg;</figcaption>
+      </figure>
+      <figure style="--r:1.472">
+        <a href="assets/img/frl_dizzy_tooling.jpg"><img src="assets/img/frl_dizzy_tooling.jpg" width="1200" height="815" loading="lazy" alt="CAD of a printed drill guide on the end of the red body tube"></a>
+        <figcaption>Printed drill guide for the fiberglass tube</figcaption>
+      </figure>
+      <div class="panel big" id="margins">
+        <h3>Hand calculation margins</h3>
+        <table>
+          <thead><tr><th>Part</th><th>Load case</th><th>Check</th><th>Margin</th></tr></thead>
+          <tbody>
+            <tr><td>Forward bulkhead</td><td>Thrust, 1,236&nbsp;lbf</td><td>Plate bending</td><td>1.24</td></tr>
+            <tr><td>Forward bulkhead</td><td>Recovery, 207&nbsp;lbf</td><td>Plate bending</td><td>2.51</td></tr>
+            <tr><td>Forward joint</td><td>Max&nbsp;q bending</td><td>Screw shear</td><td>0.26</td></tr>
+            <tr><td>Forward joint</td><td>Max&nbsp;q bending</td><td>Fiberglass bearing</td><td>0.49</td></tr>
+            <tr><td>Forward joint</td><td>Max&nbsp;q bending</td><td>Flange bearing</td><td>0.09</td></tr>
+            <tr><td>Fin can joint</td><td>Max&nbsp;q bending</td><td>Coupler bearing</td><td>0.64</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Factor of safety already applied. Above zero passes.</p>
+      </div>
+      <div class="panel" id="flight">
+        <h3>Flight</h3>
+        <p>Dizzy flies on an N4000 solid motor from North Texas. The canards run a roll program through transonic and supersonic flight, and the parachute opens in two stages.</p>
+        <table class="times">
+          <tbody>
+            <tr><th>T+0 s</th><td>Liftoff</td></tr>
+            <tr><th>T+4.1 s</th><td>Burnout</td></tr>
+            <tr><th>T+33 s</th><td>Apogee</td></tr>
+            <tr><th>T+224 s</th><td>Main chute</td></tr>
+            <tr><th>T+280 s</th><td>Landing</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="wide" style="--r:3.390">
+        <a href="assets/img/frl_dizzy_ork.png"><img src="assets/img/frl_dizzy_ork.png" width="1800" height="531" loading="lazy" alt="OpenRocket profile of Dizzy with center of gravity, center of pressure and predicted flight numbers"></a>
+        <figcaption>OpenRocket model, 2.33&nbsp;cal static margin</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- ================= SPEC STRIP ================= -->
-  <div class="wrap">
-    <dl class="spec reveal">
-      <div><dt>Program</dt><dd>B.S. Mechanical Engineering</dd></div>
-      <div><dt>Institution</dt><dd>University of Florida</dd></div>
-      <div><dt>Expected</dt><dd>May 2028 &middot; GPA 4.00</dd></div>
-      <div><dt>Research since</dt><dd>August 2025</dd></div>
+  <section class="band chip" id="chip">
+    <header>
+      <h2>Lateral Filter Array Microfluidics for Circulating Tumor Cell Isolation</h2>
+      <div><p class="where">Fan Lab, University of Florida</p><p>I work on microfluidic chips that detect cancer by catching rare tumor cells in a blood sample.</p></div>
+    </header>
+    <dl class="stats">
+      <div><dt>Chips built and tested</dt><dd>200+</dd></div>
+      <div><dt>Clinical samples</dt><dd>UF Health Shands</dd></div>
+      <div><dt>Accepted in</dt><dd>Lab on a Chip</dd></div>
     </dl>
-  </div>
-
-  <!-- ================= FEATURED ================= -->
-  <section class="section" style="margin-top: clamp(2rem, 4vw, 3rem);">
-    <div class="wrap">
-      <div class="section__head">
-        <h2>Selected work</h2>
+    <div class="bar">
+      <div class="chapters"><button type="button" data-to="did">What I did</button></div>
+      <div class="arrows"><button type="button" data-dir="-1" aria-label="Back">&larr;</button><button type="button" data-dir="1" aria-label="More pictures">&rarr;</button></div>
+    </div>
+    <div class="strip" tabindex="0" role="region" aria-label="Tumor cell chip pictures, scroll sideways">
+      <figure class="cover" style="--r:2.606">
+        <a href="assets/img/ctc_device.jpg"><img src="assets/img/ctc_device.jpg" width="821" height="315" loading="lazy" alt="Lateral filter array chip filled with red dye next to a penny"></a>
+        <figcaption>Dye-filled chip next to a penny. Blood runs down the main channel and the side filters catch the larger tumor cells.</figcaption>
+      </figure>
+      <div class="panel" id="did">
+        <h3>What I did</h3>
+        <p>I built a COMSOL model that relates blood flow rate to how many tumor cells the chip captures. I made and tested over 200 chips by soft lithography and validated the model on clinical samples from Shands Hospital.</p>
+        <p>To find captured cells I stained for DAPI, panCK and CD45, imaged them, and counted them with an ImageJ script I wrote.</p>
       </div>
-      <div class="cards cards--roomy reveal">
-
-        <a class="card" href="projects-subscale.html">
-          <div class="card__media card__media--white"><img src="assets/img/frl_canard_card.png" alt="CAD side view of the canard actuation mechanism inside the subscale body tube"></div>
-          <div class="card__body">
-            <p class="card__meta">Engineering &middot; Florida Rocket Lab</p>
-            <h3>Supersonic Active Control Testing Vehicle</h3>
-            <p>A Mach&nbsp;1.57 rocket that flight tests our canards, avionics and recovery system. Launching February 2027.</p>
-            <span class="card__more">Read the project &rarr;</span>
-          </div>
-        </a>
-
-        <a class="card" href="research-cassette.html">
-          <div class="card__media card__media--white"><img src="assets/img/cad_exploded.png" alt="Exploded CAD view of the diagnostic cassette assembly"></div>
-          <div class="card__body">
-            <p class="card__meta">Research &middot; Imperial College London</p>
-            <h3>A Self-Heating Cassette That Detects MRSA</h3>
-            <p>A single-use MRSA test that heats itself with salt and needs no power.</p>
-            <span class="card__more">Read the project &rarr;</span>
-          </div>
-        </a>
-
-        <a class="card" href="research-ctc.html">
-          <div class="card__media"><img src="assets/img/ctc_device.jpg" alt="Lateral filter array microfluidic device filled with red dye, next to a penny for scale"></div>
-          <div class="card__body">
-            <p class="card__meta">Research &middot; UF Interdisciplinary Microsystems Group</p>
-            <h3>Lateral Filter Array Microfluidics for Circulating Tumor Cell Isolation</h3>
-            <p>Chips that catch tumor cells in blood. 200+ built, tested on clinical samples.</p>
-            <span class="card__more">Read the project &rarr;</span>
-          </div>
-        </a>
-
-        <a class="card" href="research-vlead.html">
-          <div class="card__media">
-            <video
-              poster="assets/img/vlead_rotation_poster.jpg"
-              data-src="assets/video/vlead_rotation.mp4"
-              muted loop playsinline preload="none" aria-hidden="true"></video>
-          </div>
-          <div class="card__body">
-            <p class="card__meta">Research &middot; UF Interdisciplinary Microsystems Group</p>
-            <h3>A Twist-to-Run Sample Prep Device for HIV, Dengue and Zika</h3>
-            <p>Twist the top to release each reagent in order.</p>
-            <span class="card__more">Read the project &rarr;</span>
-          </div>
-        </a>
-
+      <figure style="--r:2.550">
+        <a href="assets/img/ctc_cells.jpg"><img src="assets/img/ctc_cells.jpg" width="1655" height="649" loading="lazy" alt="Fluorescence panels of a captured tumor cell and a white blood cell"></a>
+        <figcaption><b>A</b> Tumor cell, positive for panCK/CSV. <b>B</b> White blood cell, positive for CD45.</figcaption>
+      </figure>
+      <div class="panel" id="pi">
+        <h3>Lab</h3>
+        <p>PI: Prof. Z. Hugh Fan, Interdisciplinary Microsystems Group. August 2025 to present.</p>
       </div>
     </div>
   </section>
 
-  <!-- ================= ABOUT ================= -->
-  <section class="section">
-    <div class="wrap">
-      <div class="about-row reveal">
-        <div class="prose">
-          <p class="lede">I'm a mechanical engineering student at the University of Florida. In the <a href="research-ctc.html">Fan Lab</a> I make microfluidic chips that catch tumor cells in blood. Last summer at Imperial College London I built a <a href="research-cassette.html">self-heating MRSA test</a>. At Florida Rocket Lab I'm the responsible engineer for a <a href="projects-subscale.html">supersonic test vehicle</a> and lead the 8-person <a href="projects-coldflow.html">flight vehicles testing team</a>.</p>
-        </div>
-        <figure class="headshot">
-          <img src="assets/img/headshot.jpg" alt="Portrait of Noah Haeske" width="1000" height="1250">
-          <figcaption>Gainesville, FL</figcaption>
-        </figure>
+  <section class="band mrsa" id="mrsa">
+    <header>
+      <h2>A Self-Heating Cassette That Detects MRSA</h2>
+      <div><p class="where">G&uuml;der Research Group, Imperial College London</p><p>I spent summer 2026 building a cheap, single-use MRSA test that needs no power. Add water and it heats itself, amplifies the DNA, and releases it onto a test strip.</p></div>
+    </header>
+    <dl class="stats">
+      <div><dt>In the 37&ndash;42 &deg;C window</dt><dd>11 min</dd></div>
+      <div><dt>Electrical power</dt><dd>None</dd></div>
+      <div><dt>Heater runs</dt><dd>49</dd></div>
+      <div><dt>Valve trials</dt><dd>100+</dd></div>
+    </dl>
+    <div class="bar">
+      <div class="chapters"><button type="button" data-to="heater">Heater</button><button type="button" data-to="valve">Valve</button><button type="button" data-to="result">Result</button></div>
+      <div class="arrows"><button type="button" data-dir="-1" aria-label="Back">&larr;</button><button type="button" data-dir="1" aria-label="More pictures">&rarr;</button></div>
+    </div>
+    <div class="strip" tabindex="0" role="region" aria-label="MRSA cassette pictures, scroll sideways">
+      <figure class="cover" style="--r:1.958">
+        <a href="assets/img/photo_cassette.jpg"><img src="assets/img/photo_cassette.jpg" width="1400" height="715" loading="lazy" alt="Green 3D-printed cassette with salt packed around the sample well"></a>
+        <figcaption>Printed cassette, loaded with salt</figcaption>
+      </figure>
+      <figure style="--r:1.478">
+        <a href="assets/img/cad_exploded.png"><img src="assets/img/cad_exploded.png" width="915" height="619" loading="lazy" alt="Exploded CAD of the cassette"></a>
+        <figcaption>Heater, phase change ring and sample well over the test strip</figcaption>
+      </figure>
+      <div class="panel" id="heater">
+        <h3>Heater</h3>
+        <p>Magnesium chloride gives off heat when it dissolves, but it spikes. A ring of polyethylene glycol melts to absorb the spike, then gives the heat back slowly.</p>
+        <p>I built a heating testbed and ran a 49-step gradient descent optimization on the ratio of the two. The best run held temperature for 11&nbsp;minutes.</p>
+      </div>
+      <figure style="--r:1.550">
+        <a href="assets/img/plot_r09.png"><img src="assets/img/plot_r09.png" width="1395" height="900" loading="lazy" alt="Temperature trace of the best run, peaking near 44 C and falling slowly through the 37 to 42 C band"></a>
+        <figcaption>Best run: 1800&nbsp;mg PEG, 500&nbsp;mg MgCl<sub>2</sub></figcaption>
+      </figure>
+      <figure class="cover" style="--r:1.858">
+        <a href="assets/img/photo_thermal_rig.jpg"><img src="assets/img/photo_thermal_rig.jpg" width="1200" height="646" loading="lazy" alt="Cassette with a thermocouple sealed in the sample well"></a>
+        <figcaption>Thermocouple sealed in the sample well</figcaption>
+      </figure>
+      <figure class="wide" style="--r:4.347">
+        <a href="assets/img/sweep_heatmap.png"><img src="assets/img/sweep_heatmap.png" width="1204" height="277" loading="lazy" alt="Table of minutes in the temperature window for 49 combinations of PEG and magnesium chloride"></a>
+        <figcaption>Minutes in the window for each mix</figcaption>
+      </figure>
+      <div class="panel" id="valve">
+        <h3>Valve</h3>
+        <p>The sample has to stay off the strip until amplification finishes. I designed a valve from a thin polyvinyl alcohol sheet that swells and bursts when it gets wet.</p>
+        <p>After 100+ trials I had a model that predicts burst time from the sheet&rsquo;s areal mass.</p>
+      </div>
+      <figure class="cover" style="--r:2.799">
+        <a href="assets/img/valve_before.jpg"><img src="assets/img/valve_before.jpg" width="1500" height="536" loading="lazy" alt="Three valve units before breakthrough, pads still dry"></a>
+        <figcaption>Before breakthrough, pads dry</figcaption>
+      </figure>
+      <figure class="cover" style="--r:2.143">
+        <a href="assets/img/photo_valve_array.jpg"><img src="assets/img/photo_valve_array.jpg" width="1200" height="560" loading="lazy" alt="Five valve units with dye breaking through onto the pads"></a>
+        <figcaption>Valves after breakthrough</figcaption>
+      </figure>
+      <div class="panel" id="result">
+        <h3>Result</h3>
+        <p>The assembled cassette detected low levels of MRSA, and I confirmed the amplified <i>mecA</i> gene on a gel. I haven&rsquo;t run enough repeats to claim a sensitivity number. I&rsquo;m finishing the manuscript remotely.</p>
+        <p>PI: Prof. Firat G&uuml;der, Department of Bioengineering.</p>
       </div>
     </div>
   </section>
 
-  <!-- ================= CONTACT ================= -->
-  <section class="section" id="contact">
-    <div class="wrap">
-      <div class="section__head">
-        <h2>Contact</h2>
+  <section class="band stand" id="stand">
+    <header>
+      <h2>Cold Flow Test Platform</h2>
+      <div><p class="where">Florida Rocket Lab</p><p>I run flight vehicle testing for Florida Rocket Lab with an 8-person team. I built this stand to stack our liquid rocket vertically and flow test it.</p></div>
+    </header>
+    <dl class="stats">
+      <div><dt>Channels</dt><dd>12</dd></div>
+      <div><dt>Sample rate</dt><dd>100 Hz</dd></div>
+      <div><dt>Pressure</dt><dd>6 PTs</dd></div>
+      <div><dt>Temperature</dt><dd>4 TCs</dd></div>
+      <div><dt>Load + vibration</dt><dd>1 + 1</dd></div>
+    </dl>
+    <div class="bar">
+      <div class="chapters"><button type="button" data-to="build">The stand</button><button type="button" data-to="instron">Instron</button></div>
+      <div class="arrows"><button type="button" data-dir="-1" aria-label="Back">&larr;</button><button type="button" data-dir="1" aria-label="More pictures">&rarr;</button></div>
+    </div>
+    <div class="strip" tabindex="0" role="region" aria-label="Cold flow stand pictures, scroll sideways">
+      <figure class="cover" style="--r:1.778">
+        <video src="assets/video/frl_coldflow.mp4" poster="assets/img/frl_coldflow_poster2.jpg" muted loop playsinline controls preload="none" aria-label="Cold flow at the base of the rocket"></video>
+        <figcaption>Cold flow at the base of the rocket</figcaption>
+      </figure>
+      <figure style="--r:0.750">
+        <a href="assets/img/frl_teststand.jpg"><img src="assets/img/frl_teststand.jpg" width="1400" height="1866" loading="lazy" alt="The test stand outdoors at night with the rocket stage on its rail, gauge panel and control cabinet"></a>
+        <figcaption>Set up for a night test</figcaption>
+      </figure>
+      <div class="panel" id="build">
+        <h3>The stand</h3>
+        <p>I instrumented it with six pressure transducers, four thermocouples, a load cell and an accelerometer. Data streams to a live Grafana dashboard so the whole team can watch the test.</p>
+        <p>After a test, my Python pipeline syncs all 12 channels with the camera footage and builds a report, so we can compare runs side by side.</p>
       </div>
-      <dl class="contact-grid reveal">
-        <div>
-          <dt>Email</dt>
-          <dd><a href="mailto:noah.haeske@ufl.edu">noah.haeske@ufl.edu</a></dd>
-        </div>
-        <div>
-          <dt>Phone</dt>
-          <dd><a href="tel:+14077059895">407-705-9895</a></dd>
-        </div>
-        <div>
-          <dt>Based in</dt>
-          <dd>Gainesville &amp; Orlando, Florida</dd>
-        </div>
-        <div>
-          <dt>Resume</dt>
-          <dd><a href="assets/docs/Noah_Haeske_Resume.pdf" download>Download PDF</a></dd>
-        </div>
+      <figure class="cover" style="--r:1.778">
+        <video src="assets/video/frl_launch.mp4" poster="assets/img/frl_launch_poster2.jpg" muted loop playsinline controls preload="none" aria-label="Launch"></video>
+        <figcaption>Launch</figcaption>
+      </figure>
+      <div class="panel" id="instron">
+        <h3>Instron</h3>
+        <p>I also run proof and destructive tests on an Instron. Right now I&rsquo;m testing composite layup coupons for a future airframe.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band twist" id="twist">
+    <header>
+      <h2>A Twist-to-Run Sample Prep Device for HIV, Dengue and Zika</h2>
+      <div><p class="where">Fan Lab, University of Florida</p><p>I redesigned our lab&rsquo;s RNA test so you run it by twisting the top. Each turn releases the next reagent.</p></div>
+    </header>
+
+    <div class="bar">
+      <div class="chapters"><button type="button" data-to="how">How it works</button><button type="button" data-to="status">Status</button></div>
+      <div class="arrows"><button type="button" data-dir="-1" aria-label="Back">&larr;</button><button type="button" data-dir="1" aria-label="More pictures">&rarr;</button></div>
+    </div>
+    <div class="strip" tabindex="0" role="region" aria-label="Twist-to-run device pictures, scroll sideways">
+      <figure class="cover" style="--r:1.128">
+        <video src="assets/video/vlead_rotation.mp4" poster="assets/img/vlead_rotation_poster.jpg" muted loop playsinline controls preload="none" aria-label="Bench test with dye in place of reagents"></video>
+        <figcaption>Bench test with dye in place of reagents</figcaption>
+      </figure>
+      <figure class="melt" style="--r:1.460">
+        <a href="assets/img/vlead_wells.png"><img src="assets/img/vlead_wells.png" width="1600" height="1096" loading="lazy" alt="CAD of the reagent disc with four wells"></a>
+        <figcaption>Reagent disc, four wells</figcaption>
+      </figure>
+      <div class="panel" id="how">
+        <h3>How it works</h3>
+        <p>Ball valves seal each well. Turning the device opens them in order: lysis, RNA capture, enrichment, amplification.</p>
+        <p>The published version used milled polycarbonate, tape and a slide you lined up by hand. Mine is 3D printed and screws together.</p>
+      </div>
+      <figure class="melt" style="--r:1.811">
+        <a href="assets/img/vlead_cap.png"><img src="assets/img/vlead_cap.png" width="1527" height="843" loading="lazy" alt="CAD of the rotating cap"></a>
+        <figcaption>Rotating cap</figcaption>
+      </figure>
+      <figure class="melt" style="--r:1.591">
+        <a href="assets/img/vlead_section.png"><img src="assets/img/vlead_section.png" width="1629" height="1024" loading="lazy" alt="Section CAD of the paper holder"></a>
+        <figcaption>Paper holder, cut open</figcaption>
+      </figure>
+      <figure class="melt" style="--r:1.167">
+        <a href="assets/img/vlead_body.png"><img src="assets/img/vlead_body.png" width="1537" height="1317" loading="lazy" alt="CAD of the threaded housing"></a>
+        <figcaption>Housing</figcaption>
+      </figure>
+      <figure style="--r:1.877">
+        <a href="assets/img/ctc_ballvalve.jpg"><img src="assets/img/ctc_ballvalve.jpg" width="685" height="365" loading="lazy" alt="Diagram of the published platform: ball valve wells, mixing unit, paper detection unit and portable reader"></a>
+        <figcaption>The lab&rsquo;s published platform, which I started from</figcaption>
+      </figure>
+      <div class="panel" id="status">
+        <h3>Status</h3>
+        <p>It works on the bench with dye. Next I run the real chemistry.</p>
+        <p>I&rsquo;m also starting a project that uses these valves to monitor algae blooms in waterways on their own.</p>
+        <p>PI: Prof. Z. Hugh Fan, Interdisciplinary Microsystems Group.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" id="contact">
+    <img src="assets/img/headshot.jpg" width="1000" height="1250" loading="lazy" alt="Portrait of Noah Haeske">
+    <div>
+      <p>I'm a mechanical engineering student at the University of Florida. In the <a href="#chip">Fan Lab</a> I make microfluidic chips that catch tumor cells in blood. Last summer at Imperial College London I built a <a href="#mrsa">self-heating MRSA test</a>. At Florida Rocket Lab I'm the responsible engineer for a <a href="#rocket">supersonic test vehicle</a> and lead the 8-person <a href="#stand">flight vehicles testing team</a>.</p>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:noah.haeske@ufl.edu">noah.haeske@ufl.edu</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+14077059895">407-705-9895</a></dd></div>
+        <div><dt>Based in</dt><dd>Gainesville &amp; Orlando, Florida</dd></div>
+        <div><dt>Resume</dt><dd><a href="assets/docs/Noah_Haeske_Resume.pdf" download>Download PDF</a></dd></div>
       </dl>
     </div>
   </section>
-
+  <p class="fine">&copy; 2026 Noah Haeske. University Scholars Program, University of Florida. Updated December 2026.</p>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap site-foot__inner">
-    <p class="fine">&copy; 2026 Noah Haeske &middot; University Scholars Program, University of Florida &middot; Updated December 2026</p>
-    <nav class="foot-links" aria-label="Footer">
-      <a href="mailto:noah.haeske@ufl.edu">noah.haeske@ufl.edu</a>
-      <a href="assets/docs/Noah_Haeske_Resume.pdf" download>Resume</a>
-    </nav>
-  </div>
-</footer>
+<dialog aria-label="Picture"><img alt=""><p></p><button type="button" aria-label="Close">&times;</button></dialog>
 
-<script src="assets/js/main.js"></script>
-<script src="assets/js/media-home.js"></script>
+<script>
+{
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const behavior = calm ? 'auto' : 'smooth';
+
+  // arrows and chapter links move the strip sideways
+  for (const strip of document.querySelectorAll('.strip')) {
+    const bar = strip.previousElementSibling;
+    const [back, more] = bar.querySelectorAll('.arrows button');
+    const sync = () => {
+      back.disabled = strip.scrollLeft < 8;
+      more.disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 8;
+    };
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.dir) strip.scrollBy({ left: b.dataset.dir * strip.clientWidth * .8, behavior });
+      else {
+        const pad = parseFloat(getComputedStyle(strip).paddingLeft);
+        const to = document.getElementById(b.dataset.to);
+        strip.scrollTo({ left: to.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft - pad, behavior });
+      }
+    });
+    strip.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  }
+
+  // videos play only while on screen
+  if (!calm && !(navigator.connection && navigator.connection.saveData)) {
+    const watch = new IntersectionObserver(list => {
+      for (const v of list) v.isIntersecting ? v.target.play().catch(() => {}) : v.target.pause();
+    }, { threshold: .4 });
+    document.querySelectorAll('video').forEach(v => watch.observe(v));
+  }
+
+  // tap a picture to see it large
+  const box = document.querySelector('dialog');
+  document.addEventListener('click', e => {
+    const a = e.target.closest('figure a');
+    if (a) {
+      e.preventDefault();
+      const img = box.querySelector('img');
+      img.src = a.href;
+      img.alt = a.querySelector('img').alt;
+      box.querySelector('p').innerHTML = a.nextElementSibling.innerHTML;
+      box.showModal();
+    } else if (e.target === box || e.target.closest('dialog button')) box.close();
+  });
+
+  // mark the project you are on
+  const links = [...document.querySelectorAll('.top a[href^="#"]')];
+  const here = new IntersectionObserver(list => {
+    for (const s of list) if (s.isIntersecting)
+      links.forEach(l => l.hash === '#' + s.target.id ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.band, .end').forEach(s => here.observe(s));
+
+  // GoatCounter: count each project once per visit, after 2 seconds on screen
+  const timers = {};
+  const views = new IntersectionObserver(list => {
+    for (const s of list) {
+      const id = s.target.id;
+      clearTimeout(timers[id]);
+      if (s.isIntersecting) timers[id] = setTimeout(() => {
+        if (!window.goatcounter || !window.goatcounter.count) return;
+        window.goatcounter.count({ path: 'project-' + id, title: s.target.querySelector('h2').textContent, event: true });
+        views.unobserve(s.target);
+      }, 2000);
+    }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.band').forEach(s => views.observe(s));
+}
+</script>
 <script data-goatcounter="https://noahhaeske.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
